@@ -1,0 +1,5 @@
+cases: cases.yml
+checks: checks:checks
+agent: agent:reconciler
+gate: gate.yml
+runs: 1   # the checks are deterministic; one run is the whole answer

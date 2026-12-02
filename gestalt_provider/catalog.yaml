@@ -1,0 +1,66 @@
+name: transfer_reconciler
+operations:
+- id: wave.readiness
+  method: POST
+  description: Run the boarding checks on a wave and return the go / no-go call
+  parameters:
+  - name: seed
+    type: integer
+    description: Seed for the synthetic wave
+    default: 2026
+  - name: loans
+    type: integer
+    description: Number of loans in the wave
+    default: 400
+  - name: plant
+    type: array
+    description: 'Problems to plant, one per name. Any of: due_date_ahead, duplicate_payment,
+      escrow_rounding, fha_missing_mip, investor_mismatch, missing_loan, orphan_reversal,
+      rate_mismatch, unposted_curtailment, unposted_disbursement'
+- id: wave.exceptions
+  method: POST
+  description: List a wave's exceptions, optionally filtered by route or check
+  parameters:
+  - name: seed
+    type: integer
+    description: Seed for the synthetic wave
+    default: 2026
+  - name: loans
+    type: integer
+    description: Number of loans in the wave
+    default: 400
+  - name: plant
+    type: array
+    description: 'Problems to plant, one per name. Any of: due_date_ahead, duplicate_payment,
+      escrow_rounding, fha_missing_mip, investor_mismatch, missing_loan, orphan_reversal,
+      rate_mismatch, unposted_curtailment, unposted_disbursement'
+  - name: route
+    type: string
+    description: blocker, review or auto_clear; empty for all
+    default: ''
+  - name: code
+    type: string
+    description: Check code, for example escrow_tie; empty for all
+    default: ''
+- id: loan.reconcile
+  method: POST
+  description: Reconcile one loan and return the evidence behind each exception
+  parameters:
+  - name: seed
+    type: integer
+    description: Seed for the synthetic wave
+    default: 2026
+  - name: loans
+    type: integer
+    description: Number of loans in the wave
+    default: 400
+  - name: plant
+    type: array
+    description: 'Problems to plant, one per name. Any of: due_date_ahead, duplicate_payment,
+      escrow_rounding, fha_missing_mip, investor_mismatch, missing_loan, orphan_reversal,
+      rate_mismatch, unposted_curtailment, unposted_disbursement'
+  - name: loan_id
+    type: string
+    description: Loan id, for example L000340
+    required: true
+    default: ''

@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  GESTALT_REF: 5a66efb753b54ca7d99ee384efbc3014dd8bed8b   # valon-technologies/gestalt, pinned
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q
+
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[eval]"
+      - name: Go-live gate (fails the job on no-go)
+        run: golive run eval/golive.yml --out golive-report
+      - name: A balance-only conversion check must stay no-go
+        run: |
+          if golive run eval/golive.yml --agent agent:balance_only --out balance-only-report; then
+            echo "the balance-only check passed the gate, so the eval is too easy"; exit 1
+          fi
+      - name: Seed sweep (every case on seven seeds it was not written with)
+        run: python scripts/seed_sweep.py
+      - name: Job summary
+        if: always()
+        run: cat golive-report/report.md >> "$GITHUB_STEP_SUMMARY"
+
+  gestalt:
+    name: Gestalt provider (real gestaltd)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+      - uses: astral-sh/setup-uv@v6
+      - name: Build gestaltd from source
+        run: |
+          git clone --filter=blob:none https://github.com/valon-technologies/gestalt "$RUNNER_TEMP/gestalt"
+          git -C "$RUNNER_TEMP/gestalt" checkout "$GESTALT_REF"
+          (cd "$RUNNER_TEMP/gestalt/gestaltd" && GOTOOLCHAIN=auto go build -o "$RUNNER_TEMP/bin/gestaltd" ./cmd/gestaltd)
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Provider tests (in process)
+        working-directory: gestalt_provider
+        run: uv sync --frozen && uv run --with pytest python -m pytest -q ../tests/test_provider.py
+      - name: Catalog is current
+        working-directory: gestalt_provider
+        run: |
+          GESTALT_APP_WRITE_CATALOG="$RUNNER_TEMP/catalog.yaml" uv run gestalt run . provider
+          diff -u catalog.yaml "$RUNNER_TEMP/catalog.yaml"
+      - name: gestaltd validates the provider
+        working-directory: gestalt_provider
+        run: gestaltd provider validate --path .
+      - name: Serve it and call every operation over HTTP
+        run: |
+          gestaltd serve ./gestalt_provider --port 8099 > "$RUNNER_TEMP/serve.log" 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null -X POST localhost:8099/api/v1/transfer_reconciler/wave.readiness -H 'content-type: application/json' -d '{}' && break; sleep 3; done
+          call() { curl -sf -X POST "localhost:8099/api/v1/transfer_reconciler/$1" -H 'content-type: application/json' -d "$2"; }
+          call wave.readiness '{"plant":["missing_loan","escrow_rounding"]}' | tee r1.json
+          python3 -c "import json;r=json.load(open('r1.json'));assert r['decision']=='NO-GO' and r['auto_cleared']==1, r"
+          call wave.readiness '{}' | tee r2.json
+          python3 -c "import json;r=json.load(open('r2.json'));assert r['decision']=='GO' and r['exceptions_by_check']=={}, r"
+          call wave.exceptions '{"plant":["duplicate_payment"],"code":"duplicate_txn"}' | tee r3.json
+          python3 -c "import json;r=json.load(open('r3.json'));assert r['count']==1, r"
+          call loan.reconcile '{"loan_id":"L000001"}' | tee r4.json
+          python3 -c "import json;r=json.load(open('r4.json'));assert r['clean'] is True, r"
+      - name: Server log
+        if: failure()
+        run: tail -50 "$RUNNER_TEMP/serve.log"

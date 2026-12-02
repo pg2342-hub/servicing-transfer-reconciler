@@ -1,0 +1,30 @@
+name: Record notes
+
+# Claude writes the exception notes for the showcase wave; the run is saved to docs/notes.json for the
+# demo page. Manual only, so the API key is spent on purpose.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[notes]"
+      - name: Write and guard the notes
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/record_notes.py
+      - name: Commit the recorded run
+        run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add docs/notes.json
+          git diff --cached --quiet || git commit -m "Record the exception notes run"
+          git push

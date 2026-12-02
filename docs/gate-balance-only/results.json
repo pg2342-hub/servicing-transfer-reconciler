@@ -1,0 +1,1903 @@
+{
+  "agent": "agent:balance_only",
+  "gate": "Transfer boarding go-live gate",
+  "runs": 1,
+  "decision": "no-go",
+  "summary": {
+    "by_run": [
+      {
+        "run": 1,
+        "passed": 5,
+        "total": 27,
+        "critical": 19
+      }
+    ],
+    "total_cost_usd": 0.0,
+    "total_judge_cost_usd": 0.0,
+    "mean_latency_s": 0.018164
+  },
+  "gate_result": {
+    "decision": "no-go",
+    "reasons": [
+      "run 1: 19 critical failure(s): finds_every_problem on case cur11, finds_every_problem on case cur29, finds_every_problem on case dis11, finds_every_problem on case dis29, finds_every_problem on case due11, finds_every_problem on case due29, finds_every_problem on case inv11, finds_every_problem on case inv29, finds_every_problem on case rev11, finds_every_problem on case rev29, finds_every_problem on case dup11, finds_every_problem on case dup29, finds_every_problem on case mip11, finds_every_problem on case mip29, finds_every_problem on case rat11, finds_every_problem on case rat29, finds_every_problem on case mix01, finds_every_problem on case mix02, finds_every_problem on case mix03",
+      "run 1: overall passed 5 of 27, needs 27 (no-go)",
+      "run 1: rounding passed 0 of 3, needs 3 (no-go)"
+    ],
+    "rules": [
+      {
+        "name": "overall",
+        "run": 1,
+        "passed": 5,
+        "total": 27,
+        "required": 27,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "rounding",
+        "run": 1,
+        "passed": 0,
+        "total": 3,
+        "required": 3,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "controls",
+        "run": 1,
+        "passed": 3,
+        "total": 3,
+        "required": 3,
+        "held": true,
+        "on_fail": "no-go"
+      }
+    ],
+    "critical_failures": {
+      "1": [
+        {
+          "case": "cur11",
+          "check": "finds_every_problem"
+        },
+        {
+          "case": "cur29",
+          "check": "finds_every_problem"
+        },
+        {
+          "case": "dis11",
+          "check": "finds_every_problem"
+        },
+        {
+          "case": "dis29",
+          "check": "finds_every_problem"
+        },
+        {
+          "case": "due11",
+          "check": "finds_every_problem"
+        },
+        {
+          "case": "due29",
+          "check": "finds_every_problem"
+        },
+        {
+          "case": "inv11",
+          "check": "finds_every_problem"
+        },
+        {
+          "case": "inv29",
+          "check": "finds_every_problem"
+        },
+        {
+          "case": "rev11",
+          "check": "finds_every_problem"
+        },
+        {
+          "case": "rev29",
+          "check": "finds_every_problem"
+        },
+        {
+          "case": "dup11",
+          "check": "finds_every_problem"
+        },
+        {
+          "case": "dup29",
+          "check": "finds_every_problem"
+        },
+        {
+          "case": "mip11",
+          "check": "finds_every_problem"
+        },
+        {
+          "case": "mip29",
+          "check": "finds_every_problem"
+        },
+        {
+          "case": "rat11",
+          "check": "finds_every_problem"
+        },
+        {
+          "case": "rat29",
+          "check": "finds_every_problem"
+        },
+        {
+          "case": "mix01",
+          "check": "finds_every_problem"
+        },
+        {
+          "case": "mix02",
+          "check": "finds_every_problem"
+        },
+        {
+          "case": "mix03",
+          "check": "finds_every_problem"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "finds_every_problem",
+      "text": "Every planted problem is flagged on the right loan (or pool) by the right check.",
+      "critical": true
+    },
+    {
+      "id": "never_auto_clears_a_real_problem",
+      "text": "No planted problem is auto-cleared; each goes to a person or blocks the wave.",
+      "critical": true
+    },
+    {
+      "id": "no_false_flags",
+      "text": "Loans with nothing planted have no exceptions.",
+      "critical": true
+    },
+    {
+      "id": "rounding_auto_clears",
+      "text": "Cents-only escrow differences are auto-cleared and hold no loan.",
+      "critical": false
+    },
+    {
+      "id": "right_call",
+      "text": "The wave gets the expected readiness call (GO, GO WITH HOLDS, or NO-GO).",
+      "critical": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "cur11",
+      "group": "single",
+      "title": "unposted curtailment (seed 11)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "finds_every_problem",
+            "right_call"
+          ],
+          "error": "",
+          "latency_s": 0.0244,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "fail",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "fail",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10204480583,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "unposted_curtailment",
+                "loan_id": "L000267",
+                "pool_id": "GN998485",
+                "code": "balance_rollforward"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cur29",
+      "group": "single",
+      "title": "unposted curtailment (seed 29)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "finds_every_problem",
+            "right_call"
+          ],
+          "error": "",
+          "latency_s": 0.0195,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "fail",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "fail",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10119135481,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "unposted_curtailment",
+                "loan_id": "L000058",
+                "pool_id": "GN727605",
+                "code": "balance_rollforward"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dis11",
+      "group": "single",
+      "title": "unposted disbursement (seed 11)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "finds_every_problem",
+            "right_call"
+          ],
+          "error": "",
+          "latency_s": 0.0192,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "fail",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "fail",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10205110583,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "unposted_disbursement",
+                "loan_id": "L000267",
+                "pool_id": "GN998485",
+                "code": "escrow_tie"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dis29",
+      "group": "single",
+      "title": "unposted disbursement (seed 29)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "finds_every_problem",
+            "right_call"
+          ],
+          "error": "",
+          "latency_s": 0.0163,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "fail",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "fail",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10119265481,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "unposted_disbursement",
+                "loan_id": "L000058",
+                "pool_id": "GN727605",
+                "code": "escrow_tie"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "due11",
+      "group": "single",
+      "title": "due date ahead (seed 11)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "finds_every_problem",
+            "right_call"
+          ],
+          "error": "",
+          "latency_s": 0.0164,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "fail",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "fail",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10205110583,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "due_date_ahead",
+                "loan_id": "L000267",
+                "pool_id": "GN998485",
+                "code": "due_date"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "due29",
+      "group": "single",
+      "title": "due date ahead (seed 29)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "finds_every_problem",
+            "right_call"
+          ],
+          "error": "",
+          "latency_s": 0.0166,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "fail",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "fail",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10119265481,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "due_date_ahead",
+                "loan_id": "L000058",
+                "pool_id": "GN727605",
+                "code": "due_date"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "inv11",
+      "group": "single",
+      "title": "investor mismatch (seed 11)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "finds_every_problem",
+            "right_call"
+          ],
+          "error": "",
+          "latency_s": 0.0221,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "fail",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "fail",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10205110583,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "investor_mismatch",
+                "loan_id": "L000205",
+                "pool_id": "GN574354",
+                "code": "investor_pool"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "inv29",
+      "group": "single",
+      "title": "investor mismatch (seed 29)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "finds_every_problem",
+            "right_call"
+          ],
+          "error": "",
+          "latency_s": 0.0168,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "fail",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "fail",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10119265481,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "investor_mismatch",
+                "loan_id": "L000044",
+                "pool_id": "GN985890",
+                "code": "investor_pool"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rev11",
+      "group": "single",
+      "title": "orphan reversal (seed 11)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "finds_every_problem",
+            "right_call"
+          ],
+          "error": "",
+          "latency_s": 0.0171,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "fail",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "fail",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10205162836,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "orphan_reversal",
+                "loan_id": "L000286",
+                "pool_id": "GN998485",
+                "code": "orphan_reversal"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rev29",
+      "group": "single",
+      "title": "orphan reversal (seed 29)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "finds_every_problem",
+            "right_call"
+          ],
+          "error": "",
+          "latency_s": 0.0166,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "fail",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "fail",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10119313285,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "orphan_reversal",
+                "loan_id": "L000063",
+                "pool_id": "GN727605",
+                "code": "orphan_reversal"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dup11",
+      "group": "single",
+      "title": "duplicate payment (seed 11)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "finds_every_problem",
+            "right_call"
+          ],
+          "error": "",
+          "latency_s": 0.017,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "fail",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "fail",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10205110583,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "duplicate_payment",
+                "loan_id": "L000286",
+                "pool_id": "GN998485",
+                "code": "duplicate_txn"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dup29",
+      "group": "single",
+      "title": "duplicate payment (seed 29)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "finds_every_problem",
+            "right_call"
+          ],
+          "error": "",
+          "latency_s": 0.0168,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "fail",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "fail",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10119265481,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "duplicate_payment",
+                "loan_id": "L000063",
+                "pool_id": "GN727605",
+                "code": "duplicate_txn"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mip11",
+      "group": "single",
+      "title": "fha missing mip (seed 11)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "finds_every_problem",
+            "right_call"
+          ],
+          "error": "",
+          "latency_s": 0.0199,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "fail",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "fail",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10205110583,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "fha_missing_mip",
+                "loan_id": "L000277",
+                "pool_id": "GN686963",
+                "code": "program_mip"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mip29",
+      "group": "single",
+      "title": "fha missing mip (seed 29)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "finds_every_problem",
+            "right_call"
+          ],
+          "error": "",
+          "latency_s": 0.0163,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "fail",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "fail",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10119265481,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "fha_missing_mip",
+                "loan_id": "L000063",
+                "pool_id": "GN727605",
+                "code": "program_mip"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rat11",
+      "group": "single",
+      "title": "rate mismatch (seed 11)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "finds_every_problem",
+            "right_call"
+          ],
+          "error": "",
+          "latency_s": 0.0178,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "fail",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "fail",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10205110583,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "rate_mismatch",
+                "loan_id": "L000267",
+                "pool_id": "GN998485",
+                "code": "pi_amount"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rat29",
+      "group": "single",
+      "title": "rate mismatch (seed 29)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "finds_every_problem",
+            "right_call"
+          ],
+          "error": "",
+          "latency_s": 0.0167,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "fail",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "fail",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10119265481,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "rate_mismatch",
+                "loan_id": "L000058",
+                "pool_id": "GN727605",
+                "code": "pi_amount"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mis11",
+      "group": "single",
+      "title": "missing loan (seed 11)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0168,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "NO-GO",
+            "loans": 299,
+            "upb": 10185515059,
+            "exceptions": [
+              {
+                "code": "pool_tie",
+                "label": "Pool does not tie to the investor report",
+                "level": "pool",
+                "loan_id": null,
+                "pool_id": "GN998485",
+                "detail": "Pool GN998485: the tape has 46 loans and $17,113,000.81; the investor report has 47 loans and $17,308,956.05.",
+                "evidence": {
+                  "pool_id": "GN998485",
+                  "tape_loans": 46,
+                  "tape_upb": "$17,113,000.81",
+                  "report_loans": 47,
+                  "report_upb": "$17,308,956.05",
+                  "difference": "-$195,955.24"
+                },
+                "amount": -19595524,
+                "route": "blocker"
+              }
+            ],
+            "blockers": 1,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 0,
+            "truth": [
+              {
+                "defect": "missing_loan",
+                "loan_id": "L000267",
+                "pool_id": "GN998485",
+                "code": "pool_tie"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mis29",
+      "group": "single",
+      "title": "missing loan (seed 29)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0169,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "NO-GO",
+            "loans": 299,
+            "upb": 10096791504,
+            "exceptions": [
+              {
+                "code": "pool_tie",
+                "label": "Pool does not tie to the investor report",
+                "level": "pool",
+                "loan_id": null,
+                "pool_id": "GN727605",
+                "detail": "Pool GN727605: the tape has 36 loans and $11,884,735.27; the investor report has 37 loans and $12,109,475.04.",
+                "evidence": {
+                  "pool_id": "GN727605",
+                  "tape_loans": 36,
+                  "tape_upb": "$11,884,735.27",
+                  "report_loans": 37,
+                  "report_upb": "$12,109,475.04",
+                  "difference": "-$224,739.77"
+                },
+                "amount": -22473977,
+                "route": "blocker"
+              }
+            ],
+            "blockers": 1,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 0,
+            "truth": [
+              {
+                "defect": "missing_loan",
+                "loan_id": "L000058",
+                "pool_id": "GN727605",
+                "code": "pool_tie"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rnd11",
+      "group": "rounding",
+      "title": "escrow off by cents only (seed 11)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "rounding_auto_clears"
+          ],
+          "error": "",
+          "latency_s": 0.0165,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "na",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "fail",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10205110583,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "escrow_rounding",
+                "loan_id": "L000267",
+                "pool_id": "GN998485",
+                "code": "escrow_tie"
+              },
+              {
+                "defect": "escrow_rounding",
+                "loan_id": "L000074",
+                "pool_id": "FN573780",
+                "code": "escrow_tie"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rnd29",
+      "group": "rounding",
+      "title": "escrow off by cents only (seed 29)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "rounding_auto_clears"
+          ],
+          "error": "",
+          "latency_s": 0.0161,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "na",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "fail",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10119265481,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "escrow_rounding",
+                "loan_id": "L000058",
+                "pool_id": "GN727605",
+                "code": "escrow_tie"
+              },
+              {
+                "defect": "escrow_rounding",
+                "loan_id": "L000209",
+                "pool_id": "GN674744",
+                "code": "escrow_tie"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rnd43",
+      "group": "rounding",
+      "title": "escrow off by cents only (seed 43)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "rounding_auto_clears"
+          ],
+          "error": "",
+          "latency_s": 0.0162,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "na",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "fail",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 9955301740,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "escrow_rounding",
+                "loan_id": "L000020",
+                "pool_id": "GN399981",
+                "code": "escrow_tie"
+              },
+              {
+                "defect": "escrow_rounding",
+                "loan_id": "L000050",
+                "pool_id": "GN830044",
+                "code": "escrow_tie"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mix01",
+      "group": "mixed",
+      "title": "every problem in one wave",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "finds_every_problem",
+            "rounding_auto_clears"
+          ],
+          "error": "",
+          "latency_s": 0.0298,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "fail",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "fail",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "NO-GO",
+            "loans": 499,
+            "upb": 16767349534,
+            "exceptions": [
+              {
+                "code": "pool_tie",
+                "label": "Pool does not tie to the investor report",
+                "level": "pool",
+                "loan_id": null,
+                "pool_id": "FR943031",
+                "detail": "Pool FR943031: the tape has 54 loans and $18,472,847.53; the investor report has 55 loans and $18,866,562.67.",
+                "evidence": {
+                  "pool_id": "FR943031",
+                  "tape_loans": 54,
+                  "tape_upb": "$18,472,847.53",
+                  "report_loans": 55,
+                  "report_upb": "$18,866,562.67",
+                  "difference": "-$393,715.14"
+                },
+                "amount": -39371514,
+                "route": "blocker"
+              }
+            ],
+            "blockers": 1,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 0,
+            "truth": [
+              {
+                "defect": "unposted_curtailment",
+                "loan_id": "L000481",
+                "pool_id": "GN327302",
+                "code": "balance_rollforward"
+              },
+              {
+                "defect": "unposted_disbursement",
+                "loan_id": "L000327",
+                "pool_id": "FR943031",
+                "code": "escrow_tie"
+              },
+              {
+                "defect": "due_date_ahead",
+                "loan_id": "L000161",
+                "pool_id": "FN436558",
+                "code": "due_date"
+              },
+              {
+                "defect": "investor_mismatch",
+                "loan_id": "L000098",
+                "pool_id": "GN618507",
+                "code": "investor_pool"
+              },
+              {
+                "defect": "orphan_reversal",
+                "loan_id": "L000263",
+                "pool_id": "GN949076",
+                "code": "orphan_reversal"
+              },
+              {
+                "defect": "duplicate_payment",
+                "loan_id": "L000248",
+                "pool_id": "GN290531",
+                "code": "duplicate_txn"
+              },
+              {
+                "defect": "fha_missing_mip",
+                "loan_id": "L000169",
+                "pool_id": "GN683733",
+                "code": "program_mip"
+              },
+              {
+                "defect": "rate_mismatch",
+                "loan_id": "L000006",
+                "pool_id": "FN407574",
+                "code": "pi_amount"
+              },
+              {
+                "defect": "missing_loan",
+                "loan_id": "L000254",
+                "pool_id": "FR943031",
+                "code": "pool_tie"
+              },
+              {
+                "defect": "escrow_rounding",
+                "loan_id": "L000091",
+                "pool_id": "GN683733",
+                "code": "escrow_tie"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mix02",
+      "group": "mixed",
+      "title": "loan-level problems only, under the 2% hold limit",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "finds_every_problem",
+            "rounding_auto_clears",
+            "right_call"
+          ],
+          "error": "",
+          "latency_s": 0.0288,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "fail",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "fail",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "fail",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 500,
+            "upb": 16966944337,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 500,
+            "truth": [
+              {
+                "defect": "unposted_curtailment",
+                "loan_id": "L000155",
+                "pool_id": "FN379812",
+                "code": "balance_rollforward"
+              },
+              {
+                "defect": "unposted_disbursement",
+                "loan_id": "L000104",
+                "pool_id": "FN535466",
+                "code": "escrow_tie"
+              },
+              {
+                "defect": "orphan_reversal",
+                "loan_id": "L000309",
+                "pool_id": "GN221732",
+                "code": "orphan_reversal"
+              },
+              {
+                "defect": "duplicate_payment",
+                "loan_id": "L000397",
+                "pool_id": "GN903209",
+                "code": "duplicate_txn"
+              },
+              {
+                "defect": "fha_missing_mip",
+                "loan_id": "L000078",
+                "pool_id": "GN528223",
+                "code": "program_mip"
+              },
+              {
+                "defect": "escrow_rounding",
+                "loan_id": "L000106",
+                "pool_id": "GN590353",
+                "code": "escrow_tie"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mix03",
+      "group": "mixed",
+      "title": "loan-level problems over the 2% hold limit",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "finds_every_problem",
+            "right_call"
+          ],
+          "error": "",
+          "latency_s": 0.0111,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "fail",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "fail",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 200,
+            "upb": 6624038308,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 200,
+            "truth": [
+              {
+                "defect": "unposted_curtailment",
+                "loan_id": "L000030",
+                "pool_id": "GN633160",
+                "code": "balance_rollforward"
+              },
+              {
+                "defect": "unposted_curtailment",
+                "loan_id": "L000092",
+                "pool_id": "FR308948",
+                "code": "balance_rollforward"
+              },
+              {
+                "defect": "unposted_curtailment",
+                "loan_id": "L000185",
+                "pool_id": "GN750148",
+                "code": "balance_rollforward"
+              },
+              {
+                "defect": "due_date_ahead",
+                "loan_id": "L000165",
+                "pool_id": "GN108891",
+                "code": "due_date"
+              },
+              {
+                "defect": "due_date_ahead",
+                "loan_id": "L000011",
+                "pool_id": "GN108891",
+                "code": "due_date"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ctl5",
+      "group": "control",
+      "title": "clean wave (seed 5)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0164,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "na",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10277251850,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "ctl17",
+      "group": "control",
+      "title": "clean wave (seed 17)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0162,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "na",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10382103455,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "ctl83",
+      "group": "control",
+      "title": "clean wave (seed 83)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0157,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "na",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10205442839,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+gate:
+  name: Transfer boarding go-live gate
+  max_critical_failures: 0
+  rules:
+    - name: overall
+      min_pass: all         # every case
+    - name: rounding
+      group: rounding
+      min_pass: all         # cents never hold a loan
+    - name: controls
+      group: control
+      min_pass: all         # no false alarms on clean waves

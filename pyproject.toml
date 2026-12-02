@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stx-reconciler"
+version = "0.1.0"
+description = "Boarding checks for a mortgage servicing-transfer wave: balance, escrow, due date, event and pool reconciliation with a go/no-go call."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+eval = ["golive-gate>=0.1.1", "PyYAML>=6.0"]
+notes = ["anthropic>=0.75"]
+dev = ["pytest>=7", "ruff>=0.5", "golive-gate>=0.1.1", "PyYAML>=6.0"]
+
+[project.scripts]
+stx = "stx.cli:main"
+
+[tool.setuptools]
+packages = ["stx"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+extend-exclude = ["gestalt_provider/.venv", "gestalt_provider/.gestaltd"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/build_demo.py" = ["E501"]
+"stx/data.py" = ["E501"]
+"stx/checks.py" = ["E501"]
+"eval/checks.py" = ["E501"]
+"tests/*" = ["E501"]

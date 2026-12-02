@@ -1,0 +1,9 @@
+__pycache__/
+*.egg-info/
+build/
+.venv/
+gestalt_provider/.venv/
+gestalt_provider/.gestaltd/
+gestalt_provider/build/
+golive-report/
+out/

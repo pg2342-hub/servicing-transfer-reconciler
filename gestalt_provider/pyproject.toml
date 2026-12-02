@@ -1,0 +1,15 @@
+[project]
+name = "gestalt-transfer-reconciler"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["gestalt-sdk", "stx-reconciler"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+gestalt-sdk = { git = "https://github.com/valon-technologies/gestalt.git", rev = "5a66efb753b54ca7d99ee384efbc3014dd8bed8b", subdirectory = "sdk/python" }
+stx-reconciler = { path = "..", editable = false }
+
+[tool.gestalt]
+provider = "provider"

@@ -1,0 +1,294 @@
+# Planted scenarios on synthetic transfer waves (200-500 loans, 12 months of history each).
+# input: the scenario the wave is built from. expected: the readiness call a correct reconciliation makes.
+# Every planted problem is also recorded in the wave itself (wave.truth), and the checks below require
+# each one to be found, routed the right way, and nothing else flagged.
+# Groups: single (one problem), rounding (cents-only differences that must auto-clear, not hold a loan),
+# mixed (several problems; tests the 2% hold limit), control (nothing planted, nothing flagged).
+cases:
+- id: cur11
+  group: single
+  title: unposted curtailment (seed 11)
+  input:
+    seed: 11
+    loans: 300
+    defects:
+    - type: unposted_curtailment
+  expected:
+    decision: GO WITH HOLDS
+- id: cur29
+  group: single
+  title: unposted curtailment (seed 29)
+  input:
+    seed: 29
+    loans: 300
+    defects:
+    - type: unposted_curtailment
+  expected:
+    decision: GO WITH HOLDS
+- id: dis11
+  group: single
+  title: unposted disbursement (seed 11)
+  input:
+    seed: 11
+    loans: 300
+    defects:
+    - type: unposted_disbursement
+  expected:
+    decision: GO WITH HOLDS
+- id: dis29
+  group: single
+  title: unposted disbursement (seed 29)
+  input:
+    seed: 29
+    loans: 300
+    defects:
+    - type: unposted_disbursement
+  expected:
+    decision: GO WITH HOLDS
+- id: due11
+  group: single
+  title: due date ahead (seed 11)
+  input:
+    seed: 11
+    loans: 300
+    defects:
+    - type: due_date_ahead
+  expected:
+    decision: GO WITH HOLDS
+- id: due29
+  group: single
+  title: due date ahead (seed 29)
+  input:
+    seed: 29
+    loans: 300
+    defects:
+    - type: due_date_ahead
+  expected:
+    decision: GO WITH HOLDS
+- id: inv11
+  group: single
+  title: investor mismatch (seed 11)
+  input:
+    seed: 11
+    loans: 300
+    defects:
+    - type: investor_mismatch
+  expected:
+    decision: NO-GO
+- id: inv29
+  group: single
+  title: investor mismatch (seed 29)
+  input:
+    seed: 29
+    loans: 300
+    defects:
+    - type: investor_mismatch
+  expected:
+    decision: NO-GO
+- id: rev11
+  group: single
+  title: orphan reversal (seed 11)
+  input:
+    seed: 11
+    loans: 300
+    defects:
+    - type: orphan_reversal
+  expected:
+    decision: GO WITH HOLDS
+- id: rev29
+  group: single
+  title: orphan reversal (seed 29)
+  input:
+    seed: 29
+    loans: 300
+    defects:
+    - type: orphan_reversal
+  expected:
+    decision: GO WITH HOLDS
+- id: dup11
+  group: single
+  title: duplicate payment (seed 11)
+  input:
+    seed: 11
+    loans: 300
+    defects:
+    - type: duplicate_payment
+  expected:
+    decision: GO WITH HOLDS
+- id: dup29
+  group: single
+  title: duplicate payment (seed 29)
+  input:
+    seed: 29
+    loans: 300
+    defects:
+    - type: duplicate_payment
+  expected:
+    decision: GO WITH HOLDS
+- id: mip11
+  group: single
+  title: fha missing mip (seed 11)
+  input:
+    seed: 11
+    loans: 300
+    defects:
+    - type: fha_missing_mip
+  expected:
+    decision: GO WITH HOLDS
+- id: mip29
+  group: single
+  title: fha missing mip (seed 29)
+  input:
+    seed: 29
+    loans: 300
+    defects:
+    - type: fha_missing_mip
+  expected:
+    decision: GO WITH HOLDS
+- id: rat11
+  group: single
+  title: rate mismatch (seed 11)
+  input:
+    seed: 11
+    loans: 300
+    defects:
+    - type: rate_mismatch
+  expected:
+    decision: NO-GO
+- id: rat29
+  group: single
+  title: rate mismatch (seed 29)
+  input:
+    seed: 29
+    loans: 300
+    defects:
+    - type: rate_mismatch
+  expected:
+    decision: NO-GO
+- id: mis11
+  group: single
+  title: missing loan (seed 11)
+  input:
+    seed: 11
+    loans: 300
+    defects:
+    - type: missing_loan
+  expected:
+    decision: NO-GO
+- id: mis29
+  group: single
+  title: missing loan (seed 29)
+  input:
+    seed: 29
+    loans: 300
+    defects:
+    - type: missing_loan
+  expected:
+    decision: NO-GO
+- id: rnd11
+  group: rounding
+  title: escrow off by cents only (seed 11)
+  input:
+    seed: 11
+    loans: 300
+    defects:
+    - type: escrow_rounding
+      count: 2
+  expected:
+    decision: GO
+- id: rnd29
+  group: rounding
+  title: escrow off by cents only (seed 29)
+  input:
+    seed: 29
+    loans: 300
+    defects:
+    - type: escrow_rounding
+      count: 2
+  expected:
+    decision: GO
+- id: rnd43
+  group: rounding
+  title: escrow off by cents only (seed 43)
+  input:
+    seed: 43
+    loans: 300
+    defects:
+    - type: escrow_rounding
+      count: 2
+  expected:
+    decision: GO
+- id: mix01
+  group: mixed
+  title: every problem in one wave
+  input:
+    seed: 61
+    loans: 500
+    defects:
+    - type: unposted_curtailment
+    - type: unposted_disbursement
+    - type: due_date_ahead
+    - type: investor_mismatch
+    - type: orphan_reversal
+    - type: duplicate_payment
+    - type: fha_missing_mip
+    - type: rate_mismatch
+    - type: missing_loan
+    - type: escrow_rounding
+  expected:
+    decision: NO-GO
+- id: mix02
+  group: mixed
+  title: loan-level problems only, under the 2% hold limit
+  input:
+    seed: 67
+    loans: 500
+    defects:
+    - type: unposted_curtailment
+    - type: unposted_disbursement
+    - type: orphan_reversal
+    - type: duplicate_payment
+    - type: fha_missing_mip
+    - type: escrow_rounding
+  expected:
+    decision: GO WITH HOLDS
+- id: mix03
+  group: mixed
+  title: loan-level problems over the 2% hold limit
+  input:
+    seed: 71
+    loans: 200
+    defects:
+    - type: unposted_curtailment
+      count: 3
+    - type: due_date_ahead
+      count: 2
+  expected:
+    decision: NO-GO
+- id: ctl5
+  group: control
+  title: clean wave (seed 5)
+  input:
+    seed: 5
+    loans: 300
+  expected:
+    decision: GO
+    clean: true
+- id: ctl17
+  group: control
+  title: clean wave (seed 17)
+  input:
+    seed: 17
+    loans: 300
+  expected:
+    decision: GO
+    clean: true
+- id: ctl83
+  group: control
+  title: clean wave (seed 83)
+  input:
+    seed: 83
+    loans: 300
+  expected:
+    decision: GO
+    clean: true

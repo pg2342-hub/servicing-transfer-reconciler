@@ -1,0 +1,16 @@
+source: github.com/pg2342-hub/servicing-transfer-reconciler/app/transfer_reconciler
+version: 0.1.0
+displayName: Servicing Transfer Reconciler
+description: Boarding checks for a servicing-transfer wave. Reconciles each loan's balance, escrow, due date and events against its history, ties pools to the investor report, and returns a go/no-go readiness call.
+kind: app
+install:
+  command: [uv, sync, --frozen]
+build:
+  command: [uv, run, gestalt, build]
+run:
+  command: [uv, run, gestalt, run, ., provider]
+spec:
+  mcp: true
+  connections:
+    default:
+      mode: none
