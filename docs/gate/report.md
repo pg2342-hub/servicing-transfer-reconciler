@@ -10,7 +10,7 @@ Agent `agent:reconciler`, 27 cases, 1 run(s).
 |---|---|---|
 | 1 | 27 of 27 | 0 |
 
-Agent cost 0.0000 USD, judge cost 0.0000 USD, mean latency 21.6 ms per case.
+Agent cost 0.0000 USD, judge cost 0.0000 USD, mean latency 21.2 ms per case.
 
 ## Cases
 

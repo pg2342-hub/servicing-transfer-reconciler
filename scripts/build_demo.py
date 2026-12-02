@@ -246,7 +246,7 @@ def main() -> None:
    <div><h3>Hold the loan</h3><p>Any other loan-level problem. The loan waits for a person; the wave boards without it while holds stay at or under {HOLD_LIMIT:.0%} of loans.</p></div>
    <div class="dark"><h3>Block the wave</h3><p>Pool ties, investor codes and the P&amp;I being collected. These feed investor reporting, so nothing boards until they are fixed.</p></div>
   </div>
-  <p class="note">The rule runs in shadow for the first two weeks: every exception still goes to a person, and auto-clear only switches on if people agree with every shadow call.</p>
+  <p class="note">The rule runs in shadow for the first two weeks: every exception still goes to a person, and auto-clear only switches on if the shadow weeks meet the agreed bars.</p>
 
   <h2 id="gate">The gate</h2>
   <div class="verdict gatecard">
@@ -270,7 +270,7 @@ curl -X POST localhost:8099/api/v1/transfer_reconciler/wave.readiness \\
 <aside class="side" aria-label="About this build">
   <nav aria-label="On this page"><a href="#why">Why it matters</a><a href="#exceptions">Every exception</a><a href="#pools">Pools</a><a href="#rule">Autonomy rule</a><a href="#gate">The gate</a><a href="#gestalt">Gestalt provider</a></nav>
   <div><h3>Data</h3><p>Every loan, pool, payment and investor report here is synthetic, generated from a seed. The file shape (balances at cutoff and at the start of a 12-month history, plus every transaction) follows a typical transfer file. The ten problems are planted on purpose. The reviewer notes are a recorded run of Claude through the Anthropic API.</p></div>
-  <div><h3>Run it yourself</h3><p>Python 3.10+, no dependencies for the checks.</p><pre>pip install -e ".[eval]"
+  <div><h3>Run it yourself</h3><p>Python 3.10+, no dependencies for the checks.</p><pre>pip install -e ".[dev]"
 stx check
 stx check --after-fixes
 golive run eval/golive.yml</pre></div>
