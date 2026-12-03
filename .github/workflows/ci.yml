@@ -75,6 +75,7 @@ jobs:
       - name: Serve it and call every operation over HTTP
         run: |
           gestaltd serve ./gestalt_provider --port 8099 > "$RUNNER_TEMP/serve.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/serve.pid"
           for i in $(seq 1 60); do curl -sf -o /dev/null -X POST localhost:8099/api/v1/transfer_reconciler/wave.readiness -H 'content-type: application/json' -d '{}' && break; sleep 3; done
           call() { curl -sf -X POST "localhost:8099/api/v1/transfer_reconciler/$1" -H 'content-type: application/json' -d "$2"; }
           call wave.readiness '{"plant":["missing_loan","escrow_rounding"]}' | tee r1.json
@@ -85,6 +86,9 @@ jobs:
           python3 -c "import json;r=json.load(open('r3.json'));assert r['count']==1, r"
           call loan.reconcile '{"loan_id":"L000001"}' | tee r4.json
           python3 -c "import json;r=json.load(open('r4.json'));assert r['clean'] is True, r"
+      - name: Stop the server
+        if: always()
+        run: kill "$(cat "$RUNNER_TEMP/serve.pid")" 2>/dev/null || true; pkill -f gestaltd || true; pkill -f "gestalt run" || true
       - name: Server log
         if: failure()
         run: tail -50 "$RUNNER_TEMP/serve.log"
