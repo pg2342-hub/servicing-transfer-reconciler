@@ -20,13 +20,13 @@ li.fail{font-weight:600}li.na{color:var(--muted)}pre{background:var(--soft);padd
 font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size:13px}
 </style></head><body><main>
 <h1>Transfer boarding go-live gate <span class="decision">NO-GO</span></h1>
-<p class="muted">Agent <code>agent:balance_only</code>, 27 cases, 1 run(s). Agent cost $0.0000, judge cost $0.0000, mean latency 18.4 ms per case.</p>
+<p class="muted">Agent <code>agent:balance_only</code>, 27 cases, 1 run(s). Agent cost $0.0000, judge cost $0.0000, mean latency 21.3 ms per case.</p>
 <ul><li>run 1: 19 critical failure(s): finds_every_problem on case cur11, finds_every_problem on case cur29, finds_every_problem on case dis11, finds_every_problem on case dis29, finds_every_problem on case due11, finds_every_problem on case due29, finds_every_problem on case inv11, finds_every_problem on case inv29, finds_every_problem on case rev11, finds_every_problem on case rev29, finds_every_problem on case dup11, finds_every_problem on case dup29, finds_every_problem on case mip11, finds_every_problem on case mip29, finds_every_problem on case rat11, finds_every_problem on case rat29, finds_every_problem on case mix01, finds_every_problem on case mix02, finds_every_problem on case mix03</li><li>run 1: overall passed 5 of 27, needs 27 (no-go)</li><li>run 1: rounding passed 0 of 3, needs 3 (no-go)</li></ul>
 <h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
 <th>Critical failures</th></tr><tr><td>1</td><td>5 of 27</td><td>19</td></tr></table></div>
 <h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
 <th>Result</th></tr><tr><td>overall</td><td>1</td><td>5 of 27</td><td>27</td><td>broke (no-go)</td></tr><tr><td>rounding</td><td>1</td><td>0 of 3</td><td>3</td><td>broke (no-go)</td></tr><tr><td>controls</td><td>1</td><td>3 of 3</td><td>3</td><td>held</td></tr></table></div>
-<h2>Cases</h2><details open><summary><span class='mark bad'>✗</span> <b>unposted curtailment (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+<h2>Cases</h2><details open><summary><span class='mark bad'>✗</span> <b>unposted curtailment (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 20 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 10204480583,
@@ -43,7 +43,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;balance_rollforward&quot;
   }
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>unposted curtailment (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>unposted curtailment (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 20 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 10119135481,
@@ -60,7 +60,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;balance_rollforward&quot;
   }
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>unposted disbursement (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>unposted disbursement (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 20 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 10205110583,
@@ -77,7 +77,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;escrow_tie&quot;
   }
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>unposted disbursement (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>unposted disbursement (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 20 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 10119265481,
@@ -94,7 +94,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;escrow_tie&quot;
   }
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>due date ahead (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 16 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>due date ahead (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 20 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 10205110583,
@@ -111,7 +111,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;due_date&quot;
   }
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>due date ahead (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>due date ahead (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 20 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 10119265481,
@@ -128,7 +128,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;due_date&quot;
   }
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>investor mismatch (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 24 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>investor mismatch (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 26 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 10205110583,
@@ -145,7 +145,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;investor_pool&quot;
   }
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>investor mismatch (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>investor mismatch (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 20 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 10119265481,
@@ -179,7 +179,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;orphan_reversal&quot;
   }
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>orphan reversal (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 24 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>orphan reversal (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 20 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 10119313285,
@@ -196,7 +196,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;orphan_reversal&quot;
   }
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>duplicate payment (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>duplicate payment (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 20 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 10205110583,
@@ -213,7 +213,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;duplicate_txn&quot;
   }
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>duplicate payment (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>duplicate payment (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 22 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 10119265481,
@@ -230,7 +230,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;duplicate_txn&quot;
   }
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>fha missing mip (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>fha missing mip (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 20 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 10205110583,
@@ -247,7 +247,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;program_mip&quot;
   }
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>fha missing mip (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 16 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>fha missing mip (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 20 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 10119265481,
@@ -264,7 +264,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;program_mip&quot;
   }
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>rate mismatch (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>rate mismatch (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 21 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 10205110583,
@@ -281,7 +281,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;pi_amount&quot;
   }
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>rate mismatch (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 16 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>rate mismatch (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 20 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 10119265481,
@@ -298,7 +298,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;pi_amount&quot;
   }
  ]
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>missing loan (seed 11)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 18 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>missing loan (seed 11)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 21 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
  &quot;decision&quot;: &quot;NO-GO&quot;,
  &quot;loans&quot;: 299,
  &quot;upb&quot;: 10185515059,
@@ -334,7 +334,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;pool_tie&quot;
   }
  ]
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>missing loan (seed 29)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 18 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>missing loan (seed 29)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 21 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
  &quot;decision&quot;: &quot;NO-GO&quot;,
  &quot;loans&quot;: 299,
  &quot;upb&quot;: 10096791504,
@@ -370,7 +370,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;pool_tie&quot;
   }
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>escrow off by cents only (seed 11)</b> <span class='muted'>rounding · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='fail'><code>rounding_auto_clears</code> FAIL</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>escrow off by cents only (seed 11)</b> <span class='muted'>rounding · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 20 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='fail'><code>rounding_auto_clears</code> FAIL</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 10205110583,
@@ -393,7 +393,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;escrow_tie&quot;
   }
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>escrow off by cents only (seed 29)</b> <span class='muted'>rounding · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 16 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='fail'><code>rounding_auto_clears</code> FAIL</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>escrow off by cents only (seed 29)</b> <span class='muted'>rounding · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 20 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='fail'><code>rounding_auto_clears</code> FAIL</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 10119265481,
@@ -416,7 +416,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;escrow_tie&quot;
   }
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>escrow off by cents only (seed 43)</b> <span class='muted'>rounding · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='fail'><code>rounding_auto_clears</code> FAIL</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>escrow off by cents only (seed 43)</b> <span class='muted'>rounding · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 20 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='fail'><code>rounding_auto_clears</code> FAIL</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 9955301740,
@@ -439,7 +439,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;escrow_tie&quot;
   }
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>every problem in one wave</b> <span class='muted'>mixed · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 31 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='fail'><code>rounding_auto_clears</code> FAIL</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>every problem in one wave</b> <span class='muted'>mixed · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 37 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='fail'><code>rounding_auto_clears</code> FAIL</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
  &quot;decision&quot;: &quot;NO-GO&quot;,
  &quot;loans&quot;: 499,
  &quot;upb&quot;: 16767349534,
@@ -529,7 +529,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;escrow_tie&quot;
   }
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>loan-level problems only, under the 2% hold limit</b> <span class='muted'>mixed · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 30 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='fail'><code>rounding_auto_clears</code> FAIL</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>loan-level problems only, under the 2% hold limit</b> <span class='muted'>mixed · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 36 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='fail'><code>rounding_auto_clears</code> FAIL</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 500,
  &quot;upb&quot;: 16966944337,
@@ -576,7 +576,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;escrow_tie&quot;
   }
  ]
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>loan-level problems over the 2% hold limit</b> <span class='muted'>mixed · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 12 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>loan-level problems over the 2% hold limit</b> <span class='muted'>mixed · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 13 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 200,
  &quot;upb&quot;: 6624038308,
@@ -617,7 +617,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    &quot;code&quot;: &quot;due_date&quot;
   }
  ]
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean wave (seed 5)</b> <span class='muted'>control · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 17 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean wave (seed 5)</b> <span class='muted'>control · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 20 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 10277251850,
@@ -627,7 +627,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;auto_cleared&quot;: [],
  &quot;boardable&quot;: 300,
  &quot;truth&quot;: []
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean wave (seed 17)</b> <span class='muted'>control · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 17 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean wave (seed 17)</b> <span class='muted'>control · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 20 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 10382103455,
@@ -637,7 +637,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;auto_cleared&quot;: [],
  &quot;boardable&quot;: 300,
  &quot;truth&quot;: []
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean wave (seed 83)</b> <span class='muted'>control · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 16 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean wave (seed 83)</b> <span class='muted'>control · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 19 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
  &quot;decision&quot;: &quot;GO&quot;,
  &quot;loans&quot;: 300,
  &quot;upb&quot;: 10205442839,
