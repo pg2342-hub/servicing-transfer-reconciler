@@ -12,7 +12,7 @@ Agent `agent:balance_only`, 27 cases, 1 run(s).
 |---|---|---|
 | 1 | 5 of 27 | 19 |
 
-Agent cost 0.0000 USD, judge cost 0.0000 USD, mean latency 18.4 ms per case.
+Agent cost 0.0000 USD, judge cost 0.0000 USD, mean latency 21.3 ms per case.
 
 ## Cases
 

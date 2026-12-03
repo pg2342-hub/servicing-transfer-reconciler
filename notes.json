@@ -1,0 +1,219 @@
+{
+ "summary": {
+  "model": "claude-opus-5-5",
+  "notes": 12,
+  "passed_guard": 11,
+  "blocked": 1,
+  "refused": 0,
+  "cost_usd": 0.0921,
+  "mean_latency_s": 3.35
+ },
+ "notes": [
+  {
+   "code": "pool_tie",
+   "loan_id": null,
+   "pool_id": "GN626925",
+   "status": "ok",
+   "note": {
+    "what_the_data_shows": "For pool GN626925, the tape has 57 loans totaling $18,942,252.14, while the investor report has 58 loans totaling $19,125,673.92, a difference of -$183,421.78. The tape is one loan short of the investor report.",
+    "likely_cause": "One loan in the pool on the investor report appears to be missing from the transfer tape, either dropped from the file or mapped to a different pool. It could also be a loan that paid off or was repurchased and the report has not caught up yet.",
+    "fix": "Compare the loan list for pool GN626925 on the tape against the investor report to find the loan that is missing from the tape. Then get the prior servicer to send the loan or confirm it paid off or was removed from the pool.",
+    "owner": "prior servicer"
+   },
+   "numbers_not_in_evidence": [],
+   "input_tokens": 652,
+   "output_tokens": 257,
+   "cost_usd": 0.00775,
+   "latency_s": 3.45
+  },
+  {
+   "code": "investor_pool",
+   "loan_id": "L000013",
+   "pool_id": "GN224906",
+   "status": "ok",
+   "note": {
+    "what_the_data_shows": "Loan L000013 is boarded with investor code FNMA, but its pool GN224906 is a GNMA pool. The loan's program is VA, which fits a GNMA pool.",
+    "likely_cause": "The investor code was most likely mapped or keyed wrong in the prior servicer's transfer file. The VA program and the GN pool prefix both point to GNMA as the correct investor.",
+    "fix": "Confirm the investor against the prior servicer's investor and pool records, then correct the investor code on L000013 to GNMA if confirmed. Clear the blocker only after the investor code and pool GN224906 agree.",
+    "owner": "boarding team"
+   },
+   "numbers_not_in_evidence": [],
+   "input_tokens": 667,
+   "output_tokens": 223,
+   "cost_usd": 0.00713,
+   "latency_s": 3.38
+  },
+  {
+   "code": "escrow_tie",
+   "loan_id": "L000026",
+   "pool_id": "GN636685",
+   "status": "ok",
+   "note": {
+    "what_the_data_shows": "For loan L000026, opening escrow of $2,042.86 plus net activity of -$0.04 should give $2,042.82, but the tape shows an escrow balance of -$435.18, a difference of -$2,478.00.",
+    "likely_cause": "The tape escrow balance probably reflects a disbursement of $2,478.00, such as a tax or insurance payment, that the prior servicer made but did not include in the escrow activity history sent with the transfer.",
+    "fix": "Ask the prior servicer for the full escrow transaction history on L000026 and check whether a $2,478.00 disbursement is missing. If one is found, board it so the activity ties to the tape balance of -$435.18 and set up the escrow shortage on the loan.",
+    "owner": "prior servicer"
+   },
+   "numbers_not_in_evidence": [],
+   "input_tokens": 722,
+   "output_tokens": 262,
+   "cost_usd": 0.00813,
+   "latency_s": 3.41
+  },
+  {
+   "code": "orphan_reversal",
+   "loan_id": "L000199",
+   "pool_id": "GN626925",
+   "status": "ok",
+   "note": {
+    "what_the_data_shows": "Loan L000199 has reversal L000199-T998 dated 2026-11-28 that backs out -$404.28 principal and -$563.00 escrow from payment L000199-T999. Payment L000199-T999 does not appear anywhere in the transaction history we received.",
+    "likely_cause": "The prior servicer's history file most likely left out the original payment L000199-T999 while still including its reversal. This could happen if the file was cut off or filtered by date or transaction type.",
+    "fix": "Ask the prior servicer to confirm whether payment L000199-T999 posted, and if it did, to send the missing transaction record. Hold the reversal in review until it is matched to the original payment or confirmed as posted in error, then recheck the principal and escrow balances.",
+    "owner": "prior servicer"
+   },
+   "numbers_not_in_evidence": [],
+   "input_tokens": 710,
+   "output_tokens": 268,
+   "cost_usd": 0.0082,
+   "latency_s": 3.82
+  },
+  {
+   "code": "pi_amount",
+   "loan_id": "L000232",
+   "pool_id": "FR683594",
+   "status": "ok",
+   "note": {
+    "what_the_data_shows": "For loan L000232, 7.625% on $414,000.00 over 360 months works out to $2,930.27 a month, but the tape collects $2,859.40. The note rate and the P&I on the tape do not agree.",
+    "likely_cause": "The prior servicer's tape probably has either a stale or mistyped note rate or a P&I left over from a different rate or terms. A rate change, modification or data-entry error that was only partly carried into the file would produce this mismatch.",
+    "fix": "Pull the note and any modification or rate-change documents for L000232 and confirm the correct rate and P&I. Then have the prior servicer correct the tape before boarding, since this is a blocker.",
+    "owner": "prior servicer"
+   },
+   "numbers_not_in_evidence": [],
+   "input_tokens": 720,
+   "output_tokens": 242,
+   "cost_usd": 0.00772,
+   "latency_s": 3.51
+  },
+  {
+   "code": "balance_rollforward",
+   "loan_id": "L000340",
+   "pool_id": "GN626925",
+   "status": "ok",
+   "note": {
+    "what_the_data_shows": "For loan L000340 (GNMA pool GN626925), the opening balance of $289,693.68 less $3,834.59 principal applied should give $285,859.09, but the tape shows $279,359.09. The tape balance is $6,500.00 lower than expected (-$6,500.00).",
+    "likely_cause": "The even -$6,500.00 gap suggests a curtailment or other principal reduction that lowered the tape balance but was not included in the principal applied figure in the transaction history.",
+    "fix": "Ask the prior servicer for the payment and transaction history on L000340 to confirm whether a $6,500.00 principal reduction was posted. Then correct either the principal applied amount or the tape balance so the balance rolls forward before boarding.",
+    "owner": "prior servicer"
+   },
+   "numbers_not_in_evidence": [],
+   "input_tokens": 725,
+   "output_tokens": 265,
+   "cost_usd": 0.0082,
+   "latency_s": 3.39
+  },
+  {
+   "code": "due_date",
+   "loan_id": "L000367",
+   "pool_id": "GN626925",
+   "status": "blocked",
+   "note": {
+    "what_the_data_shows": "Loan L000367 had an opening next due date of 2025-12-01 and 12 installments paid, which should put the next due date at 2026-12-01. The transfer tape shows 2027-01-01, one month later than the payments support.",
+    "likely_cause": "The prior servicer most likely advanced the due date one extra month, either by counting a partial or suspense payment as a full installment or by double-posting a payment. The tape could also have been cut after one more payment that is not in the payment history we received.",
+    "fix": "Ask the prior servicer for the transaction history and suspense balance from 2025-12-01 forward to confirm whether a 13th installment was received. If it was not, correct the next due date to 2026-12-01 before boarding.",
+    "owner": "prior servicer"
+   },
+   "numbers_not_in_evidence": [
+    "13"
+   ],
+   "input_tokens": 701,
+   "output_tokens": 257,
+   "cost_usd": 0.00794,
+   "latency_s": 3.5
+  },
+  {
+   "code": "duplicate_txn",
+   "loan_id": "L000386",
+   "pool_id": "GN778636",
+   "status": "ok",
+   "note": {
+    "what_the_data_shows": "Payment P91472738 dated 2026-08-13 appears 2 times in the transfer file for loan L000386, each with $447.74 principal and $927.00 escrow.",
+    "likely_cause": "The prior servicer most likely exported the same payment record twice in the payment history file, rather than the borrower making two payments.",
+    "fix": "Confirm against the prior servicer's payment history that P91472738 posted only once, then remove the duplicate line before boarding so principal and escrow balances are not overstated.",
+    "owner": "prior servicer"
+   },
+   "numbers_not_in_evidence": [],
+   "input_tokens": 680,
+   "output_tokens": 186,
+   "cost_usd": 0.00644,
+   "latency_s": 2.86
+  },
+  {
+   "code": "balance_rollforward",
+   "loan_id": "L000386",
+   "pool_id": "GN778636",
+   "status": "ok",
+   "note": {
+    "what_the_data_shows": "For loan L000386 (GNMA pool GN778636), the opening balance of $368,612.52 less $5,761.53 in principal applied should be $362,850.99, but the tape shows $363,298.73, a difference of $447.74.",
+    "likely_cause": "The tape balance is $447.74 higher than expected, which may point to principal the prior servicer applied that is missing from the transaction history, a reversed or misapplied payment, or a tape balance taken as of a different date. The evidence alone does not show which one.",
+    "fix": "Request the prior servicer's payment and transaction history for L000386 covering the transfer period and find the entries that account for the $447.74. Correct either the principal applied or the tape balance before boarding.",
+    "owner": "prior servicer"
+   },
+   "numbers_not_in_evidence": [],
+   "input_tokens": 721,
+   "output_tokens": 257,
+   "cost_usd": 0.00802,
+   "latency_s": 3.6
+  },
+  {
+   "code": "escrow_tie",
+   "loan_id": "L000386",
+   "pool_id": "GN778636",
+   "status": "ok",
+   "note": {
+    "what_the_data_shows": "For loan L000386, opening escrow of $2,010.60 plus $927.00 net activity should give $2,937.60, but the tape shows $2,010.60, a difference of -$927.00.",
+    "likely_cause": "The tape escrow balance equals the opening balance exactly, which suggests the prior servicer's tape was cut before the $927.00 of escrow activity was posted.",
+    "fix": "Ask the prior servicer to confirm the correct escrow balance and the $927.00 activity, then board the confirmed balance or correct the activity detail before clearing.",
+    "owner": "prior servicer"
+   },
+   "numbers_not_in_evidence": [],
+   "input_tokens": 719,
+   "output_tokens": 206,
+   "cost_usd": 0.007,
+   "latency_s": 2.89
+  },
+  {
+   "code": "due_date",
+   "loan_id": "L000386",
+   "pool_id": "GN778636",
+   "status": "ok",
+   "note": {
+    "what_the_data_shows": "Loan L000386 had a next due date of 2025-12-01 at the start and 13 installments were paid, which should move the next due date to 2027-01-01. The tape shows 2026-12-01 instead.",
+    "likely_cause": "The tape is one installment behind the payment history. Either one of the 13 payments was not applied to the next due date, or one installment was counted in the payment history that should not have been.",
+    "fix": "Pull the prior servicer's payment history for L000386 and confirm whether 13 full installments were applied. Then correct the next due date to 2027-01-01, or correct the installment count, before boarding.",
+    "owner": "prior servicer"
+   },
+   "numbers_not_in_evidence": [],
+   "input_tokens": 701,
+   "output_tokens": 221,
+   "cost_usd": 0.00722,
+   "latency_s": 2.86
+  },
+  {
+   "code": "program_mip",
+   "loan_id": "L000392",
+   "pool_id": "GN626925",
+   "status": "ok",
+   "note": {
+    "what_the_data_shows": "Loan L000392 is an FHA loan in GNMA pool GN626925, but it boarded with a monthly MIP of $0.00 alongside an escrow payment of $678.17.",
+    "likely_cause": "The prior servicer's file most likely dropped or failed to map the MIP field, or the MIP was folded into the $678.17 escrow payment instead of being carried separately. It is also possible the MIP was legitimately cancelled, which would need documentation.",
+    "fix": "Pull the prior servicer's payment history and the FHA MIP terms for L000392 to confirm the correct monthly MIP, then update the boarded MIP field and adjust the escrow breakdown if MIP was included in the $678.17. If MIP was cancelled, attach the cancellation evidence and clear the exception.",
+    "owner": "boarding team"
+   },
+   "numbers_not_in_evidence": [],
+   "input_tokens": 665,
+   "output_tokens": 282,
+   "cost_usd": 0.0083,
+   "latency_s": 3.55
+  }
+ ]
+}
