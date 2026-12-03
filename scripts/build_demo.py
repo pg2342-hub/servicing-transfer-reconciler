@@ -301,4 +301,8 @@ document.querySelectorAll('.cell').forEach(c=>c.addEventListener('click',()=>{{
 STYLE = (ROOT / "scripts" / "demo.css").read_text()
 
 if __name__ == "__main__":
+    import subprocess
+    import sys
+
     main()
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "demo_chrome.py"), "--repo", "servicing-transfer-reconciler", str(DOCS / "index.html")], check=True)

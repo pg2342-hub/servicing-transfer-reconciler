@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head>
+<!-- demo-chrome --><meta name="theme-color" content="#ffffff"><link rel="icon" href="https://pranavgudise.dev/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://pranavgudise.dev/kit/demo.css"><!-- /demo-chrome -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Servicing transfer reconciler</title>
 <meta name="description" content="Boarding checks for a servicing-transfer wave. On the 400-loan showcase wave the first data pull is NO-GO with 3 blockers; after a corrected file, 394 loans board and 6 are held.">
 <style>
@@ -134,7 +136,9 @@ main pre{white-space:pre-wrap;word-break:break-word}
 @media (max-width:1000px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.rule3{grid-template-columns:1fr}}
 @media (max-width:640px){.brow{grid-template-columns:minmax(0,1fr);gap:6px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.state{padding:18px}.sq{width:9px;height:9px}}
 
-</style></head><body><main>
+</style></head><body>
+<!-- demo-chrome --><header class="demo-top"><a class="demo-brand" href="https://pranavgudise.dev/"><svg class="demo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="n"><path class="f" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="p" cx="12" cy="12" r=".7"/></svg><span>Pranav Gudise</span></a><a class="pill" href="https://github.com/pg2342-hub/servicing-transfer-reconciler">Code on GitHub</a></header><!-- /demo-chrome -->
+<main>
 
 <div class="head">
 <h1>Servicing transfer reconciler</h1>
@@ -224,4 +228,5 @@ document.querySelectorAll('.cell').forEach(c=>c.addEventListener('click',()=>{
  document.querySelectorAll('#cases tr.lit').forEach(r=>r.classList.remove('lit'));
  const row=document.getElementById('case-'+c.dataset.case); row&&row.classList.add('lit');
 }));
-</script></body></html>
+</script><!-- demo-chrome --><footer class="demo-foot"><span>A working build by <a href="https://pranavgudise.dev/">Pranav Gudise</a>. Synthetic or public data only.</span><a href="https://github.com/pg2342-hub/servicing-transfer-reconciler">github.com/pg2342-hub/servicing-transfer-reconciler</a></footer><!-- /demo-chrome -->
+</body></html>
