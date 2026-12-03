@@ -24,7 +24,7 @@ def main() -> int:
     wave = first_pull()
     loans = {ln["loan_id"]: ln for ln in wave.loans}
     r = reconcile(wave)
-    client = anthropic.Anthropic()
+    client = anthropic.Anthropic(max_retries=8)
     notes = []
     for e in r["exceptions"]:
         if e["route"] == "auto_clear":
