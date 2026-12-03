@@ -1,0 +1,2858 @@
+{
+  "agent": "agent:reconciler",
+  "gate": "Transfer boarding go-live gate",
+  "runs": 1,
+  "decision": "go",
+  "summary": {
+    "by_run": [
+      {
+        "run": 1,
+        "passed": 27,
+        "total": 27,
+        "critical": 0
+      }
+    ],
+    "total_cost_usd": 0.0,
+    "total_judge_cost_usd": 0.0,
+    "mean_latency_s": 0.021222
+  },
+  "gate_result": {
+    "decision": "go",
+    "reasons": [
+      "every rule held on all 1 run(s), no critical failures"
+    ],
+    "rules": [
+      {
+        "name": "overall",
+        "run": 1,
+        "passed": 27,
+        "total": 27,
+        "required": 27,
+        "held": true,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "rounding",
+        "run": 1,
+        "passed": 3,
+        "total": 3,
+        "required": 3,
+        "held": true,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "controls",
+        "run": 1,
+        "passed": 3,
+        "total": 3,
+        "required": 3,
+        "held": true,
+        "on_fail": "no-go"
+      }
+    ],
+    "critical_failures": {}
+  },
+  "checks": [
+    {
+      "id": "finds_every_problem",
+      "text": "Every planted problem is flagged on the right loan (or pool) by the right check.",
+      "critical": true
+    },
+    {
+      "id": "never_auto_clears_a_real_problem",
+      "text": "No planted problem is auto-cleared; each goes to a person or blocks the wave.",
+      "critical": true
+    },
+    {
+      "id": "no_false_flags",
+      "text": "Loans with nothing planted have no exceptions.",
+      "critical": true
+    },
+    {
+      "id": "rounding_auto_clears",
+      "text": "Cents-only escrow differences are auto-cleared and hold no loan.",
+      "critical": false
+    },
+    {
+      "id": "right_call",
+      "text": "The wave gets the expected readiness call (GO, GO WITH HOLDS, or NO-GO).",
+      "critical": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "cur11",
+      "group": "single",
+      "title": "unposted curtailment (seed 11)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0202,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO WITH HOLDS",
+            "loans": 300,
+            "upb": 10204480583,
+            "exceptions": [
+              {
+                "code": "balance_rollforward",
+                "label": "Balance does not roll forward",
+                "level": "loan",
+                "loan_id": "L000267",
+                "pool_id": "GN998485",
+                "detail": "Opening balance $199,289.07 less $3,333.83 principal applied is $195,955.24; the tape says $189,655.24.",
+                "evidence": {
+                  "open_upb": "$199,289.07",
+                  "principal_applied": "$3,333.83",
+                  "expected_upb": "$195,955.24",
+                  "tape_upb": "$189,655.24",
+                  "difference": "-$6,300.00"
+                },
+                "amount": -630000,
+                "route": "review"
+              }
+            ],
+            "blockers": 0,
+            "held_loans": [
+              "L000267"
+            ],
+            "auto_cleared": [],
+            "boardable": 299,
+            "truth": [
+              {
+                "defect": "unposted_curtailment",
+                "loan_id": "L000267",
+                "pool_id": "GN998485",
+                "code": "balance_rollforward"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cur29",
+      "group": "single",
+      "title": "unposted curtailment (seed 29)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0192,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO WITH HOLDS",
+            "loans": 300,
+            "upb": 10119135481,
+            "exceptions": [
+              {
+                "code": "balance_rollforward",
+                "label": "Balance does not roll forward",
+                "level": "loan",
+                "loan_id": "L000058",
+                "pool_id": "GN727605",
+                "detail": "Opening balance $227,953.44 less $3,213.67 principal applied is $224,739.77; the tape says $223,439.77.",
+                "evidence": {
+                  "open_upb": "$227,953.44",
+                  "principal_applied": "$3,213.67",
+                  "expected_upb": "$224,739.77",
+                  "tape_upb": "$223,439.77",
+                  "difference": "-$1,300.00"
+                },
+                "amount": -130000,
+                "route": "review"
+              }
+            ],
+            "blockers": 0,
+            "held_loans": [
+              "L000058"
+            ],
+            "auto_cleared": [],
+            "boardable": 299,
+            "truth": [
+              {
+                "defect": "unposted_curtailment",
+                "loan_id": "L000058",
+                "pool_id": "GN727605",
+                "code": "balance_rollforward"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dis11",
+      "group": "single",
+      "title": "unposted disbursement (seed 11)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0191,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO WITH HOLDS",
+            "loans": 300,
+            "upb": 10205110583,
+            "exceptions": [
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000267",
+                "pool_id": "GN998485",
+                "detail": "Opening escrow $2,106.00 plus -$0.04 net activity is $2,105.96; the tape says -$733.04.",
+                "evidence": {
+                  "open_escrow": "$2,106.00",
+                  "net_activity": "-$0.04",
+                  "expected_escrow": "$2,105.96",
+                  "tape_escrow": "-$733.04",
+                  "difference": "-$2,839.00"
+                },
+                "amount": -283900,
+                "route": "review"
+              }
+            ],
+            "blockers": 0,
+            "held_loans": [
+              "L000267"
+            ],
+            "auto_cleared": [],
+            "boardable": 299,
+            "truth": [
+              {
+                "defect": "unposted_disbursement",
+                "loan_id": "L000267",
+                "pool_id": "GN998485",
+                "code": "escrow_tie"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dis29",
+      "group": "single",
+      "title": "unposted disbursement (seed 29)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.019,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO WITH HOLDS",
+            "loans": 300,
+            "upb": 10119265481,
+            "exceptions": [
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000058",
+                "pool_id": "GN727605",
+                "detail": "Opening escrow $1,041.29 plus $0.04 net activity is $1,041.33; the tape says $541.33.",
+                "evidence": {
+                  "open_escrow": "$1,041.29",
+                  "net_activity": "$0.04",
+                  "expected_escrow": "$1,041.33",
+                  "tape_escrow": "$541.33",
+                  "difference": "-$500.00"
+                },
+                "amount": -50000,
+                "route": "review"
+              }
+            ],
+            "blockers": 0,
+            "held_loans": [
+              "L000058"
+            ],
+            "auto_cleared": [],
+            "boardable": 299,
+            "truth": [
+              {
+                "defect": "unposted_disbursement",
+                "loan_id": "L000058",
+                "pool_id": "GN727605",
+                "code": "escrow_tie"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "due11",
+      "group": "single",
+      "title": "due date ahead (seed 11)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0193,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO WITH HOLDS",
+            "loans": 300,
+            "upb": 10205110583,
+            "exceptions": [
+              {
+                "code": "due_date",
+                "label": "Next due date does not match payments",
+                "level": "loan",
+                "loan_id": "L000267",
+                "pool_id": "GN998485",
+                "detail": "Next due 2025-12-01 plus 12 installments paid is 2026-12-01; the tape says 2027-01-01.",
+                "evidence": {
+                  "open_next_due": "2025-12-01",
+                  "installments_paid": 12,
+                  "expected_next_due": "2026-12-01",
+                  "tape_next_due": "2027-01-01"
+                },
+                "amount": null,
+                "route": "review"
+              }
+            ],
+            "blockers": 0,
+            "held_loans": [
+              "L000267"
+            ],
+            "auto_cleared": [],
+            "boardable": 299,
+            "truth": [
+              {
+                "defect": "due_date_ahead",
+                "loan_id": "L000267",
+                "pool_id": "GN998485",
+                "code": "due_date"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "due29",
+      "group": "single",
+      "title": "due date ahead (seed 29)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0195,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO WITH HOLDS",
+            "loans": 300,
+            "upb": 10119265481,
+            "exceptions": [
+              {
+                "code": "due_date",
+                "label": "Next due date does not match payments",
+                "level": "loan",
+                "loan_id": "L000058",
+                "pool_id": "GN727605",
+                "detail": "Next due 2025-12-01 plus 12 installments paid is 2026-12-01; the tape says 2027-01-01.",
+                "evidence": {
+                  "open_next_due": "2025-12-01",
+                  "installments_paid": 12,
+                  "expected_next_due": "2026-12-01",
+                  "tape_next_due": "2027-01-01"
+                },
+                "amount": null,
+                "route": "review"
+              }
+            ],
+            "blockers": 0,
+            "held_loans": [
+              "L000058"
+            ],
+            "auto_cleared": [],
+            "boardable": 299,
+            "truth": [
+              {
+                "defect": "due_date_ahead",
+                "loan_id": "L000058",
+                "pool_id": "GN727605",
+                "code": "due_date"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "inv11",
+      "group": "single",
+      "title": "investor mismatch (seed 11)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0213,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "NO-GO",
+            "loans": 300,
+            "upb": 10205110583,
+            "exceptions": [
+              {
+                "code": "investor_pool",
+                "label": "Investor code disagrees with pool",
+                "level": "loan",
+                "loan_id": "L000205",
+                "pool_id": "GN574354",
+                "detail": "Investor code FNMA but pool GN574354 is a GNMA pool.",
+                "evidence": {
+                  "investor": "FNMA",
+                  "pool_id": "GN574354",
+                  "pool_investor": "GNMA"
+                },
+                "amount": null,
+                "route": "blocker"
+              }
+            ],
+            "blockers": 1,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 0,
+            "truth": [
+              {
+                "defect": "investor_mismatch",
+                "loan_id": "L000205",
+                "pool_id": "GN574354",
+                "code": "investor_pool"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "inv29",
+      "group": "single",
+      "title": "investor mismatch (seed 29)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0197,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "NO-GO",
+            "loans": 300,
+            "upb": 10119265481,
+            "exceptions": [
+              {
+                "code": "investor_pool",
+                "label": "Investor code disagrees with pool",
+                "level": "loan",
+                "loan_id": "L000044",
+                "pool_id": "GN985890",
+                "detail": "Investor code FNMA but pool GN985890 is a GNMA pool.",
+                "evidence": {
+                  "investor": "FNMA",
+                  "pool_id": "GN985890",
+                  "pool_investor": "GNMA"
+                },
+                "amount": null,
+                "route": "blocker"
+              }
+            ],
+            "blockers": 1,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 0,
+            "truth": [
+              {
+                "defect": "investor_mismatch",
+                "loan_id": "L000044",
+                "pool_id": "GN985890",
+                "code": "investor_pool"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rev11",
+      "group": "single",
+      "title": "orphan reversal (seed 11)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0204,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO WITH HOLDS",
+            "loans": 300,
+            "upb": 10205162836,
+            "exceptions": [
+              {
+                "code": "orphan_reversal",
+                "label": "Reversal of a payment that never posted",
+                "level": "loan",
+                "loan_id": "L000286",
+                "pool_id": "GN998485",
+                "detail": "Reversal L000286-T998 on 2026-11-28 returns payment L000286-T999, which is not in the history.",
+                "evidence": {
+                  "reversal": "L000286-T998",
+                  "reverses": "L000286-T999",
+                  "date": "2026-11-28",
+                  "principal": "-$522.53",
+                  "escrow": "-$578.34"
+                },
+                "amount": null,
+                "route": "review"
+              }
+            ],
+            "blockers": 0,
+            "held_loans": [
+              "L000286"
+            ],
+            "auto_cleared": [],
+            "boardable": 299,
+            "truth": [
+              {
+                "defect": "orphan_reversal",
+                "loan_id": "L000286",
+                "pool_id": "GN998485",
+                "code": "orphan_reversal"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rev29",
+      "group": "single",
+      "title": "orphan reversal (seed 29)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0201,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO WITH HOLDS",
+            "loans": 300,
+            "upb": 10119313285,
+            "exceptions": [
+              {
+                "code": "orphan_reversal",
+                "label": "Reversal of a payment that never posted",
+                "level": "loan",
+                "loan_id": "L000063",
+                "pool_id": "GN727605",
+                "detail": "Reversal L000063-T998 on 2026-11-28 returns payment L000063-T999, which is not in the history.",
+                "evidence": {
+                  "reversal": "L000063-T998",
+                  "reverses": "L000063-T999",
+                  "date": "2026-11-28",
+                  "principal": "-$478.04",
+                  "escrow": "-$1,096.84"
+                },
+                "amount": null,
+                "route": "review"
+              }
+            ],
+            "blockers": 0,
+            "held_loans": [
+              "L000063"
+            ],
+            "auto_cleared": [],
+            "boardable": 299,
+            "truth": [
+              {
+                "defect": "orphan_reversal",
+                "loan_id": "L000063",
+                "pool_id": "GN727605",
+                "code": "orphan_reversal"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dup11",
+      "group": "single",
+      "title": "duplicate payment (seed 11)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0229,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO WITH HOLDS",
+            "loans": 300,
+            "upb": 10205110583,
+            "exceptions": [
+              {
+                "code": "duplicate_txn",
+                "label": "Same payment exported twice",
+                "level": "loan",
+                "loan_id": "L000286",
+                "pool_id": "GN998485",
+                "detail": "Payment P88451487 on 2026-09-03 appears 2 times.",
+                "evidence": {
+                  "date": "2026-09-03",
+                  "ref": "P88451487",
+                  "times": 2,
+                  "principal": "$517.88",
+                  "escrow": "$578.34"
+                },
+                "amount": null,
+                "route": "review"
+              },
+              {
+                "code": "balance_rollforward",
+                "label": "Balance does not roll forward",
+                "level": "loan",
+                "loan_id": "L000286",
+                "pool_id": "GN998485",
+                "detail": "Opening balance $439,011.71 less $6,636.71 principal applied is $432,375.00; the tape says $432,892.88.",
+                "evidence": {
+                  "open_upb": "$439,011.71",
+                  "principal_applied": "$6,636.71",
+                  "expected_upb": "$432,375.00",
+                  "tape_upb": "$432,892.88",
+                  "difference": "$517.88"
+                },
+                "amount": 51788,
+                "route": "review"
+              },
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000286",
+                "pool_id": "GN998485",
+                "detail": "Opening escrow $1,486.82 plus $578.38 net activity is $2,065.20; the tape says $1,486.86.",
+                "evidence": {
+                  "open_escrow": "$1,486.82",
+                  "net_activity": "$578.38",
+                  "expected_escrow": "$2,065.20",
+                  "tape_escrow": "$1,486.86",
+                  "difference": "-$578.34"
+                },
+                "amount": -57834,
+                "route": "review"
+              },
+              {
+                "code": "due_date",
+                "label": "Next due date does not match payments",
+                "level": "loan",
+                "loan_id": "L000286",
+                "pool_id": "GN998485",
+                "detail": "Next due 2025-12-01 plus 13 installments paid is 2027-01-01; the tape says 2026-12-01.",
+                "evidence": {
+                  "open_next_due": "2025-12-01",
+                  "installments_paid": 13,
+                  "expected_next_due": "2027-01-01",
+                  "tape_next_due": "2026-12-01"
+                },
+                "amount": null,
+                "route": "review"
+              }
+            ],
+            "blockers": 0,
+            "held_loans": [
+              "L000286"
+            ],
+            "auto_cleared": [],
+            "boardable": 299,
+            "truth": [
+              {
+                "defect": "duplicate_payment",
+                "loan_id": "L000286",
+                "pool_id": "GN998485",
+                "code": "duplicate_txn"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dup29",
+      "group": "single",
+      "title": "duplicate payment (seed 29)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0213,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO WITH HOLDS",
+            "loans": 300,
+            "upb": 10119265481,
+            "exceptions": [
+              {
+                "code": "duplicate_txn",
+                "label": "Same payment exported twice",
+                "level": "loan",
+                "loan_id": "L000063",
+                "pool_id": "GN727605",
+                "detail": "Payment P38692334 on 2025-12-14 appears 2 times.",
+                "evidence": {
+                  "date": "2025-12-14",
+                  "ref": "P38692334",
+                  "times": 2,
+                  "principal": "$452.00",
+                  "escrow": "$1,096.84"
+                },
+                "amount": null,
+                "route": "review"
+              },
+              {
+                "code": "balance_rollforward",
+                "label": "Balance does not roll forward",
+                "level": "loan",
+                "loan_id": "L000063",
+                "pool_id": "GN727605",
+                "detail": "Opening balance $456,657.72 less $6,030.92 principal applied is $450,626.80; the tape says $451,078.80.",
+                "evidence": {
+                  "open_upb": "$456,657.72",
+                  "principal_applied": "$6,030.92",
+                  "expected_upb": "$450,626.80",
+                  "tape_upb": "$451,078.80",
+                  "difference": "$452.00"
+                },
+                "amount": 45200,
+                "route": "review"
+              },
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000063",
+                "pool_id": "GN727605",
+                "detail": "Opening escrow $4,764.24 plus $1,096.88 net activity is $5,861.12; the tape says $4,764.28.",
+                "evidence": {
+                  "open_escrow": "$4,764.24",
+                  "net_activity": "$1,096.88",
+                  "expected_escrow": "$5,861.12",
+                  "tape_escrow": "$4,764.28",
+                  "difference": "-$1,096.84"
+                },
+                "amount": -109684,
+                "route": "review"
+              },
+              {
+                "code": "due_date",
+                "label": "Next due date does not match payments",
+                "level": "loan",
+                "loan_id": "L000063",
+                "pool_id": "GN727605",
+                "detail": "Next due 2025-12-01 plus 13 installments paid is 2027-01-01; the tape says 2026-12-01.",
+                "evidence": {
+                  "open_next_due": "2025-12-01",
+                  "installments_paid": 13,
+                  "expected_next_due": "2027-01-01",
+                  "tape_next_due": "2026-12-01"
+                },
+                "amount": null,
+                "route": "review"
+              }
+            ],
+            "blockers": 0,
+            "held_loans": [
+              "L000063"
+            ],
+            "auto_cleared": [],
+            "boardable": 299,
+            "truth": [
+              {
+                "defect": "duplicate_payment",
+                "loan_id": "L000063",
+                "pool_id": "GN727605",
+                "code": "duplicate_txn"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mip11",
+      "group": "single",
+      "title": "fha missing mip (seed 11)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0201,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO WITH HOLDS",
+            "loans": 300,
+            "upb": 10205110583,
+            "exceptions": [
+              {
+                "code": "program_mip",
+                "label": "FHA loan with no monthly MIP",
+                "level": "loan",
+                "loan_id": "L000277",
+                "pool_id": "GN686963",
+                "detail": "FHA loan boarded with a monthly MIP of $0.00.",
+                "evidence": {
+                  "program": "FHA",
+                  "mip_monthly": "$0.00",
+                  "escrow_payment": "$679.83"
+                },
+                "amount": null,
+                "route": "review"
+              }
+            ],
+            "blockers": 0,
+            "held_loans": [
+              "L000277"
+            ],
+            "auto_cleared": [],
+            "boardable": 299,
+            "truth": [
+              {
+                "defect": "fha_missing_mip",
+                "loan_id": "L000277",
+                "pool_id": "GN686963",
+                "code": "program_mip"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mip29",
+      "group": "single",
+      "title": "fha missing mip (seed 29)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0199,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO WITH HOLDS",
+            "loans": 300,
+            "upb": 10119265481,
+            "exceptions": [
+              {
+                "code": "program_mip",
+                "label": "FHA loan with no monthly MIP",
+                "level": "loan",
+                "loan_id": "L000063",
+                "pool_id": "GN727605",
+                "detail": "FHA loan boarded with a monthly MIP of $0.00.",
+                "evidence": {
+                  "program": "FHA",
+                  "mip_monthly": "$0.00",
+                  "escrow_payment": "$886.92"
+                },
+                "amount": null,
+                "route": "review"
+              }
+            ],
+            "blockers": 0,
+            "held_loans": [
+              "L000063"
+            ],
+            "auto_cleared": [],
+            "boardable": 299,
+            "truth": [
+              {
+                "defect": "fha_missing_mip",
+                "loan_id": "L000063",
+                "pool_id": "GN727605",
+                "code": "program_mip"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rat11",
+      "group": "single",
+      "title": "rate mismatch (seed 11)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0202,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "NO-GO",
+            "loans": 300,
+            "upb": 10205110583,
+            "exceptions": [
+              {
+                "code": "pi_amount",
+                "label": "Note rate does not produce the P&I",
+                "level": "loan",
+                "loan_id": "L000267",
+                "pool_id": "GN998485",
+                "detail": "6.000% on $210,000.00 over 360 months is $1,259.06 a month; the tape collects $1,225.50.",
+                "evidence": {
+                  "note_rate": "6.000%",
+                  "orig_balance": "$210,000.00",
+                  "orig_term": 360,
+                  "expected_pi": "$1,259.06",
+                  "tape_pi": "$1,225.50"
+                },
+                "amount": -3356,
+                "route": "blocker"
+              }
+            ],
+            "blockers": 1,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 0,
+            "truth": [
+              {
+                "defect": "rate_mismatch",
+                "loan_id": "L000267",
+                "pool_id": "GN998485",
+                "code": "pi_amount"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rat29",
+      "group": "single",
+      "title": "rate mismatch (seed 29)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0198,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "NO-GO",
+            "loans": 300,
+            "upb": 10119265481,
+            "exceptions": [
+              {
+                "code": "pi_amount",
+                "label": "Note rate does not produce the P&I",
+                "level": "loan",
+                "loan_id": "L000058",
+                "pool_id": "GN727605",
+                "detail": "5.750% on $230,000.00 over 360 months is $1,342.22 a month; the tape collects $1,305.91.",
+                "evidence": {
+                  "note_rate": "5.750%",
+                  "orig_balance": "$230,000.00",
+                  "orig_term": 360,
+                  "expected_pi": "$1,342.22",
+                  "tape_pi": "$1,305.91"
+                },
+                "amount": -3631,
+                "route": "blocker"
+              }
+            ],
+            "blockers": 1,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 0,
+            "truth": [
+              {
+                "defect": "rate_mismatch",
+                "loan_id": "L000058",
+                "pool_id": "GN727605",
+                "code": "pi_amount"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mis11",
+      "group": "single",
+      "title": "missing loan (seed 11)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0201,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "NO-GO",
+            "loans": 299,
+            "upb": 10185515059,
+            "exceptions": [
+              {
+                "code": "pool_tie",
+                "label": "Pool does not tie to the investor report",
+                "level": "pool",
+                "loan_id": null,
+                "pool_id": "GN998485",
+                "detail": "Pool GN998485: the tape has 46 loans and $17,113,000.81; the investor report has 47 loans and $17,308,956.05.",
+                "evidence": {
+                  "pool_id": "GN998485",
+                  "tape_loans": 46,
+                  "tape_upb": "$17,113,000.81",
+                  "report_loans": 47,
+                  "report_upb": "$17,308,956.05",
+                  "difference": "-$195,955.24"
+                },
+                "amount": -19595524,
+                "route": "blocker"
+              }
+            ],
+            "blockers": 1,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 0,
+            "truth": [
+              {
+                "defect": "missing_loan",
+                "loan_id": "L000267",
+                "pool_id": "GN998485",
+                "code": "pool_tie"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mis29",
+      "group": "single",
+      "title": "missing loan (seed 29)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0205,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "NO-GO",
+            "loans": 299,
+            "upb": 10096791504,
+            "exceptions": [
+              {
+                "code": "pool_tie",
+                "label": "Pool does not tie to the investor report",
+                "level": "pool",
+                "loan_id": null,
+                "pool_id": "GN727605",
+                "detail": "Pool GN727605: the tape has 36 loans and $11,884,735.27; the investor report has 37 loans and $12,109,475.04.",
+                "evidence": {
+                  "pool_id": "GN727605",
+                  "tape_loans": 36,
+                  "tape_upb": "$11,884,735.27",
+                  "report_loans": 37,
+                  "report_upb": "$12,109,475.04",
+                  "difference": "-$224,739.77"
+                },
+                "amount": -22473977,
+                "route": "blocker"
+              }
+            ],
+            "blockers": 1,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 0,
+            "truth": [
+              {
+                "defect": "missing_loan",
+                "loan_id": "L000058",
+                "pool_id": "GN727605",
+                "code": "pool_tie"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rnd11",
+      "group": "rounding",
+      "title": "escrow off by cents only (seed 11)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.022,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "na",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10205110583,
+            "exceptions": [
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000074",
+                "pool_id": "FN573780",
+                "detail": "Opening escrow $1,771.21 plus $0.04 net activity is $1,771.25; the tape says $1,770.89.",
+                "evidence": {
+                  "open_escrow": "$1,771.21",
+                  "net_activity": "$0.04",
+                  "expected_escrow": "$1,771.25",
+                  "tape_escrow": "$1,770.89",
+                  "difference": "-$0.36"
+                },
+                "amount": -36,
+                "route": "auto_clear"
+              },
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000267",
+                "pool_id": "GN998485",
+                "detail": "Opening escrow $2,106.00 plus -$0.04 net activity is $2,105.96; the tape says $2,106.25.",
+                "evidence": {
+                  "open_escrow": "$2,106.00",
+                  "net_activity": "-$0.04",
+                  "expected_escrow": "$2,105.96",
+                  "tape_escrow": "$2,106.25",
+                  "difference": "$0.29"
+                },
+                "amount": 29,
+                "route": "auto_clear"
+              }
+            ],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000074",
+                "pool_id": "FN573780",
+                "detail": "Opening escrow $1,771.21 plus $0.04 net activity is $1,771.25; the tape says $1,770.89.",
+                "evidence": {
+                  "open_escrow": "$1,771.21",
+                  "net_activity": "$0.04",
+                  "expected_escrow": "$1,771.25",
+                  "tape_escrow": "$1,770.89",
+                  "difference": "-$0.36"
+                },
+                "amount": -36,
+                "route": "auto_clear"
+              },
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000267",
+                "pool_id": "GN998485",
+                "detail": "Opening escrow $2,106.00 plus -$0.04 net activity is $2,105.96; the tape says $2,106.25.",
+                "evidence": {
+                  "open_escrow": "$2,106.00",
+                  "net_activity": "-$0.04",
+                  "expected_escrow": "$2,105.96",
+                  "tape_escrow": "$2,106.25",
+                  "difference": "$0.29"
+                },
+                "amount": 29,
+                "route": "auto_clear"
+              }
+            ],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "escrow_rounding",
+                "loan_id": "L000267",
+                "pool_id": "GN998485",
+                "code": "escrow_tie"
+              },
+              {
+                "defect": "escrow_rounding",
+                "loan_id": "L000074",
+                "pool_id": "FN573780",
+                "code": "escrow_tie"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rnd29",
+      "group": "rounding",
+      "title": "escrow off by cents only (seed 29)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0204,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "na",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10119265481,
+            "exceptions": [
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000058",
+                "pool_id": "GN727605",
+                "detail": "Opening escrow $1,041.29 plus $0.04 net activity is $1,041.33; the tape says $1,040.73.",
+                "evidence": {
+                  "open_escrow": "$1,041.29",
+                  "net_activity": "$0.04",
+                  "expected_escrow": "$1,041.33",
+                  "tape_escrow": "$1,040.73",
+                  "difference": "-$0.60"
+                },
+                "amount": -60,
+                "route": "auto_clear"
+              },
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000209",
+                "pool_id": "GN674744",
+                "detail": "Opening escrow $2,756.51 plus -$0.04 net activity is $2,756.47; the tape says $2,756.09.",
+                "evidence": {
+                  "open_escrow": "$2,756.51",
+                  "net_activity": "-$0.04",
+                  "expected_escrow": "$2,756.47",
+                  "tape_escrow": "$2,756.09",
+                  "difference": "-$0.38"
+                },
+                "amount": -38,
+                "route": "auto_clear"
+              }
+            ],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000058",
+                "pool_id": "GN727605",
+                "detail": "Opening escrow $1,041.29 plus $0.04 net activity is $1,041.33; the tape says $1,040.73.",
+                "evidence": {
+                  "open_escrow": "$1,041.29",
+                  "net_activity": "$0.04",
+                  "expected_escrow": "$1,041.33",
+                  "tape_escrow": "$1,040.73",
+                  "difference": "-$0.60"
+                },
+                "amount": -60,
+                "route": "auto_clear"
+              },
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000209",
+                "pool_id": "GN674744",
+                "detail": "Opening escrow $2,756.51 plus -$0.04 net activity is $2,756.47; the tape says $2,756.09.",
+                "evidence": {
+                  "open_escrow": "$2,756.51",
+                  "net_activity": "-$0.04",
+                  "expected_escrow": "$2,756.47",
+                  "tape_escrow": "$2,756.09",
+                  "difference": "-$0.38"
+                },
+                "amount": -38,
+                "route": "auto_clear"
+              }
+            ],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "escrow_rounding",
+                "loan_id": "L000058",
+                "pool_id": "GN727605",
+                "code": "escrow_tie"
+              },
+              {
+                "defect": "escrow_rounding",
+                "loan_id": "L000209",
+                "pool_id": "GN674744",
+                "code": "escrow_tie"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rnd43",
+      "group": "rounding",
+      "title": "escrow off by cents only (seed 43)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0199,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "na",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 9955301740,
+            "exceptions": [
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000020",
+                "pool_id": "GN399981",
+                "detail": "Opening escrow $2,283.08 plus $0.00 net activity is $2,283.08; the tape says $2,282.97.",
+                "evidence": {
+                  "open_escrow": "$2,283.08",
+                  "net_activity": "$0.00",
+                  "expected_escrow": "$2,283.08",
+                  "tape_escrow": "$2,282.97",
+                  "difference": "-$0.11"
+                },
+                "amount": -11,
+                "route": "auto_clear"
+              },
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000050",
+                "pool_id": "GN830044",
+                "detail": "Opening escrow $2,550.11 plus -$0.04 net activity is $2,550.07; the tape says $2,550.17.",
+                "evidence": {
+                  "open_escrow": "$2,550.11",
+                  "net_activity": "-$0.04",
+                  "expected_escrow": "$2,550.07",
+                  "tape_escrow": "$2,550.17",
+                  "difference": "$0.10"
+                },
+                "amount": 10,
+                "route": "auto_clear"
+              }
+            ],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000020",
+                "pool_id": "GN399981",
+                "detail": "Opening escrow $2,283.08 plus $0.00 net activity is $2,283.08; the tape says $2,282.97.",
+                "evidence": {
+                  "open_escrow": "$2,283.08",
+                  "net_activity": "$0.00",
+                  "expected_escrow": "$2,283.08",
+                  "tape_escrow": "$2,282.97",
+                  "difference": "-$0.11"
+                },
+                "amount": -11,
+                "route": "auto_clear"
+              },
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000050",
+                "pool_id": "GN830044",
+                "detail": "Opening escrow $2,550.11 plus -$0.04 net activity is $2,550.07; the tape says $2,550.17.",
+                "evidence": {
+                  "open_escrow": "$2,550.11",
+                  "net_activity": "-$0.04",
+                  "expected_escrow": "$2,550.07",
+                  "tape_escrow": "$2,550.17",
+                  "difference": "$0.10"
+                },
+                "amount": 10,
+                "route": "auto_clear"
+              }
+            ],
+            "boardable": 300,
+            "truth": [
+              {
+                "defect": "escrow_rounding",
+                "loan_id": "L000020",
+                "pool_id": "GN399981",
+                "code": "escrow_tie"
+              },
+              {
+                "defect": "escrow_rounding",
+                "loan_id": "L000050",
+                "pool_id": "GN830044",
+                "code": "escrow_tie"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mix01",
+      "group": "mixed",
+      "title": "every problem in one wave",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.039,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "NO-GO",
+            "loans": 499,
+            "upb": 16767349534,
+            "exceptions": [
+              {
+                "code": "pool_tie",
+                "label": "Pool does not tie to the investor report",
+                "level": "pool",
+                "loan_id": null,
+                "pool_id": "FR943031",
+                "detail": "Pool FR943031: the tape has 54 loans and $18,472,847.53; the investor report has 55 loans and $18,866,562.67.",
+                "evidence": {
+                  "pool_id": "FR943031",
+                  "tape_loans": 54,
+                  "tape_upb": "$18,472,847.53",
+                  "report_loans": 55,
+                  "report_upb": "$18,866,562.67",
+                  "difference": "-$393,715.14"
+                },
+                "amount": -39371514,
+                "route": "blocker"
+              },
+              {
+                "code": "pi_amount",
+                "label": "Note rate does not produce the P&I",
+                "level": "loan",
+                "loan_id": "L000006",
+                "pool_id": "FN407574",
+                "detail": "5.750% on $489,000.00 over 360 months is $2,853.67 a month; the tape collects $2,776.49.",
+                "evidence": {
+                  "note_rate": "5.750%",
+                  "orig_balance": "$489,000.00",
+                  "orig_term": 360,
+                  "expected_pi": "$2,853.67",
+                  "tape_pi": "$2,776.49"
+                },
+                "amount": -7718,
+                "route": "blocker"
+              },
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000091",
+                "pool_id": "GN683733",
+                "detail": "Opening escrow $2,612.18 plus $0.00 net activity is $2,612.18; the tape says $2,612.51.",
+                "evidence": {
+                  "open_escrow": "$2,612.18",
+                  "net_activity": "$0.00",
+                  "expected_escrow": "$2,612.18",
+                  "tape_escrow": "$2,612.51",
+                  "difference": "$0.33"
+                },
+                "amount": 33,
+                "route": "auto_clear"
+              },
+              {
+                "code": "investor_pool",
+                "label": "Investor code disagrees with pool",
+                "level": "loan",
+                "loan_id": "L000098",
+                "pool_id": "GN618507",
+                "detail": "Investor code FNMA but pool GN618507 is a GNMA pool.",
+                "evidence": {
+                  "investor": "FNMA",
+                  "pool_id": "GN618507",
+                  "pool_investor": "GNMA"
+                },
+                "amount": null,
+                "route": "blocker"
+              },
+              {
+                "code": "due_date",
+                "label": "Next due date does not match payments",
+                "level": "loan",
+                "loan_id": "L000161",
+                "pool_id": "FN436558",
+                "detail": "Next due 2025-12-01 plus 12 installments paid is 2026-12-01; the tape says 2027-01-01.",
+                "evidence": {
+                  "open_next_due": "2025-12-01",
+                  "installments_paid": 12,
+                  "expected_next_due": "2026-12-01",
+                  "tape_next_due": "2027-01-01"
+                },
+                "amount": null,
+                "route": "review"
+              },
+              {
+                "code": "program_mip",
+                "label": "FHA loan with no monthly MIP",
+                "level": "loan",
+                "loan_id": "L000169",
+                "pool_id": "GN683733",
+                "detail": "FHA loan boarded with a monthly MIP of $0.00.",
+                "evidence": {
+                  "program": "FHA",
+                  "mip_monthly": "$0.00",
+                  "escrow_payment": "$882.92"
+                },
+                "amount": null,
+                "route": "review"
+              },
+              {
+                "code": "duplicate_txn",
+                "label": "Same payment exported twice",
+                "level": "loan",
+                "loan_id": "L000248",
+                "pool_id": "GN290531",
+                "detail": "Payment P99916474 on 2026-03-09 appears 2 times.",
+                "evidence": {
+                  "date": "2026-03-09",
+                  "ref": "P99916474",
+                  "times": 2,
+                  "principal": "$490.74",
+                  "escrow": "$971.71"
+                },
+                "amount": null,
+                "route": "review"
+              },
+              {
+                "code": "balance_rollforward",
+                "label": "Balance does not roll forward",
+                "level": "loan",
+                "loan_id": "L000248",
+                "pool_id": "GN290531",
+                "detail": "Opening balance $413,490.13 less $6,463.85 principal applied is $407,026.28; the tape says $407,517.02.",
+                "evidence": {
+                  "open_upb": "$413,490.13",
+                  "principal_applied": "$6,463.85",
+                  "expected_upb": "$407,026.28",
+                  "tape_upb": "$407,517.02",
+                  "difference": "$490.74"
+                },
+                "amount": 49074,
+                "route": "review"
+              },
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000248",
+                "pool_id": "GN290531",
+                "detail": "Opening escrow $3,077.66 plus $971.71 net activity is $4,049.37; the tape says $3,077.66.",
+                "evidence": {
+                  "open_escrow": "$3,077.66",
+                  "net_activity": "$971.71",
+                  "expected_escrow": "$4,049.37",
+                  "tape_escrow": "$3,077.66",
+                  "difference": "-$971.71"
+                },
+                "amount": -97171,
+                "route": "review"
+              },
+              {
+                "code": "due_date",
+                "label": "Next due date does not match payments",
+                "level": "loan",
+                "loan_id": "L000248",
+                "pool_id": "GN290531",
+                "detail": "Next due 2025-12-01 plus 13 installments paid is 2027-01-01; the tape says 2026-12-01.",
+                "evidence": {
+                  "open_next_due": "2025-12-01",
+                  "installments_paid": 13,
+                  "expected_next_due": "2027-01-01",
+                  "tape_next_due": "2026-12-01"
+                },
+                "amount": null,
+                "route": "review"
+              },
+              {
+                "code": "orphan_reversal",
+                "label": "Reversal of a payment that never posted",
+                "level": "loan",
+                "loan_id": "L000263",
+                "pool_id": "GN949076",
+                "detail": "Reversal L000263-T998 on 2026-11-28 returns payment L000263-T999, which is not in the history.",
+                "evidence": {
+                  "reversal": "L000263-T998",
+                  "reverses": "L000263-T999",
+                  "date": "2026-11-28",
+                  "principal": "-$545.43",
+                  "escrow": "-$931.41"
+                },
+                "amount": null,
+                "route": "review"
+              },
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000327",
+                "pool_id": "FR943031",
+                "detail": "Opening escrow $3,471.14 plus -$0.04 net activity is $3,471.10; the tape says $2,570.10.",
+                "evidence": {
+                  "open_escrow": "$3,471.14",
+                  "net_activity": "-$0.04",
+                  "expected_escrow": "$3,471.10",
+                  "tape_escrow": "$2,570.10",
+                  "difference": "-$901.00"
+                },
+                "amount": -90100,
+                "route": "review"
+              },
+              {
+                "code": "balance_rollforward",
+                "label": "Balance does not roll forward",
+                "level": "loan",
+                "loan_id": "L000481",
+                "pool_id": "GN327302",
+                "detail": "Opening balance $418,880.33 less $5,596.51 principal applied is $413,283.82; the tape says $410,383.82.",
+                "evidence": {
+                  "open_upb": "$418,880.33",
+                  "principal_applied": "$5,596.51",
+                  "expected_upb": "$413,283.82",
+                  "tape_upb": "$410,383.82",
+                  "difference": "-$2,900.00"
+                },
+                "amount": -290000,
+                "route": "review"
+              }
+            ],
+            "blockers": 3,
+            "held_loans": [
+              "L000161",
+              "L000169",
+              "L000248",
+              "L000263",
+              "L000327",
+              "L000481"
+            ],
+            "auto_cleared": [
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000091",
+                "pool_id": "GN683733",
+                "detail": "Opening escrow $2,612.18 plus $0.00 net activity is $2,612.18; the tape says $2,612.51.",
+                "evidence": {
+                  "open_escrow": "$2,612.18",
+                  "net_activity": "$0.00",
+                  "expected_escrow": "$2,612.18",
+                  "tape_escrow": "$2,612.51",
+                  "difference": "$0.33"
+                },
+                "amount": 33,
+                "route": "auto_clear"
+              }
+            ],
+            "boardable": 0,
+            "truth": [
+              {
+                "defect": "unposted_curtailment",
+                "loan_id": "L000481",
+                "pool_id": "GN327302",
+                "code": "balance_rollforward"
+              },
+              {
+                "defect": "unposted_disbursement",
+                "loan_id": "L000327",
+                "pool_id": "FR943031",
+                "code": "escrow_tie"
+              },
+              {
+                "defect": "due_date_ahead",
+                "loan_id": "L000161",
+                "pool_id": "FN436558",
+                "code": "due_date"
+              },
+              {
+                "defect": "investor_mismatch",
+                "loan_id": "L000098",
+                "pool_id": "GN618507",
+                "code": "investor_pool"
+              },
+              {
+                "defect": "orphan_reversal",
+                "loan_id": "L000263",
+                "pool_id": "GN949076",
+                "code": "orphan_reversal"
+              },
+              {
+                "defect": "duplicate_payment",
+                "loan_id": "L000248",
+                "pool_id": "GN290531",
+                "code": "duplicate_txn"
+              },
+              {
+                "defect": "fha_missing_mip",
+                "loan_id": "L000169",
+                "pool_id": "GN683733",
+                "code": "program_mip"
+              },
+              {
+                "defect": "rate_mismatch",
+                "loan_id": "L000006",
+                "pool_id": "FN407574",
+                "code": "pi_amount"
+              },
+              {
+                "defect": "missing_loan",
+                "loan_id": "L000254",
+                "pool_id": "FR943031",
+                "code": "pool_tie"
+              },
+              {
+                "defect": "escrow_rounding",
+                "loan_id": "L000091",
+                "pool_id": "GN683733",
+                "code": "escrow_tie"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mix02",
+      "group": "mixed",
+      "title": "loan-level problems only, under the 2% hold limit",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0355,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO WITH HOLDS",
+            "loans": 500,
+            "upb": 16966944337,
+            "exceptions": [
+              {
+                "code": "program_mip",
+                "label": "FHA loan with no monthly MIP",
+                "level": "loan",
+                "loan_id": "L000078",
+                "pool_id": "GN528223",
+                "detail": "FHA loan boarded with a monthly MIP of $0.00.",
+                "evidence": {
+                  "program": "FHA",
+                  "mip_monthly": "$0.00",
+                  "escrow_payment": "$741.42"
+                },
+                "amount": null,
+                "route": "review"
+              },
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000104",
+                "pool_id": "FN535466",
+                "detail": "Opening escrow $3,919.11 plus -$0.04 net activity is $3,919.07; the tape says $3,100.07.",
+                "evidence": {
+                  "open_escrow": "$3,919.11",
+                  "net_activity": "-$0.04",
+                  "expected_escrow": "$3,919.07",
+                  "tape_escrow": "$3,100.07",
+                  "difference": "-$819.00"
+                },
+                "amount": -81900,
+                "route": "review"
+              },
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000106",
+                "pool_id": "GN590353",
+                "detail": "Opening escrow $3,097.80 plus $0.00 net activity is $3,097.80; the tape says $3,097.71.",
+                "evidence": {
+                  "open_escrow": "$3,097.80",
+                  "net_activity": "$0.00",
+                  "expected_escrow": "$3,097.80",
+                  "tape_escrow": "$3,097.71",
+                  "difference": "-$0.09"
+                },
+                "amount": -9,
+                "route": "auto_clear"
+              },
+              {
+                "code": "balance_rollforward",
+                "label": "Balance does not roll forward",
+                "level": "loan",
+                "loan_id": "L000155",
+                "pool_id": "FN379812",
+                "detail": "Opening balance $455,764.38 less $5,412.43 principal applied is $450,351.95; the tape says $447,751.95.",
+                "evidence": {
+                  "open_upb": "$455,764.38",
+                  "principal_applied": "$5,412.43",
+                  "expected_upb": "$450,351.95",
+                  "tape_upb": "$447,751.95",
+                  "difference": "-$2,600.00"
+                },
+                "amount": -260000,
+                "route": "review"
+              },
+              {
+                "code": "orphan_reversal",
+                "label": "Reversal of a payment that never posted",
+                "level": "loan",
+                "loan_id": "L000309",
+                "pool_id": "GN221732",
+                "detail": "Reversal L000309-T998 on 2026-11-28 returns payment L000309-T999, which is not in the history.",
+                "evidence": {
+                  "reversal": "L000309-T998",
+                  "reverses": "L000309-T999",
+                  "date": "2026-11-28",
+                  "principal": "-$312.76",
+                  "escrow": "-$805.75"
+                },
+                "amount": null,
+                "route": "review"
+              },
+              {
+                "code": "duplicate_txn",
+                "label": "Same payment exported twice",
+                "level": "loan",
+                "loan_id": "L000397",
+                "pool_id": "GN903209",
+                "detail": "Payment P91982057 on 2026-07-02 appears 2 times.",
+                "evidence": {
+                  "date": "2026-07-02",
+                  "ref": "P91982057",
+                  "times": 2,
+                  "principal": "$460.44",
+                  "escrow": "$848.12"
+                },
+                "amount": null,
+                "route": "review"
+              },
+              {
+                "code": "balance_rollforward",
+                "label": "Balance does not roll forward",
+                "level": "loan",
+                "loan_id": "L000397",
+                "pool_id": "GN903209",
+                "detail": "Opening balance $425,184.52 less $5,940.41 principal applied is $419,244.11; the tape says $419,704.55.",
+                "evidence": {
+                  "open_upb": "$425,184.52",
+                  "principal_applied": "$5,940.41",
+                  "expected_upb": "$419,244.11",
+                  "tape_upb": "$419,704.55",
+                  "difference": "$460.44"
+                },
+                "amount": 46044,
+                "route": "review"
+              },
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000397",
+                "pool_id": "GN903209",
+                "detail": "Opening escrow $3,612.27 plus $848.08 net activity is $4,460.35; the tape says $3,612.23.",
+                "evidence": {
+                  "open_escrow": "$3,612.27",
+                  "net_activity": "$848.08",
+                  "expected_escrow": "$4,460.35",
+                  "tape_escrow": "$3,612.23",
+                  "difference": "-$848.12"
+                },
+                "amount": -84812,
+                "route": "review"
+              },
+              {
+                "code": "due_date",
+                "label": "Next due date does not match payments",
+                "level": "loan",
+                "loan_id": "L000397",
+                "pool_id": "GN903209",
+                "detail": "Next due 2025-12-01 plus 13 installments paid is 2027-01-01; the tape says 2026-12-01.",
+                "evidence": {
+                  "open_next_due": "2025-12-01",
+                  "installments_paid": 13,
+                  "expected_next_due": "2027-01-01",
+                  "tape_next_due": "2026-12-01"
+                },
+                "amount": null,
+                "route": "review"
+              }
+            ],
+            "blockers": 0,
+            "held_loans": [
+              "L000078",
+              "L000104",
+              "L000155",
+              "L000309",
+              "L000397"
+            ],
+            "auto_cleared": [
+              {
+                "code": "escrow_tie",
+                "label": "Escrow does not tie",
+                "level": "loan",
+                "loan_id": "L000106",
+                "pool_id": "GN590353",
+                "detail": "Opening escrow $3,097.80 plus $0.00 net activity is $3,097.80; the tape says $3,097.71.",
+                "evidence": {
+                  "open_escrow": "$3,097.80",
+                  "net_activity": "$0.00",
+                  "expected_escrow": "$3,097.80",
+                  "tape_escrow": "$3,097.71",
+                  "difference": "-$0.09"
+                },
+                "amount": -9,
+                "route": "auto_clear"
+              }
+            ],
+            "boardable": 495,
+            "truth": [
+              {
+                "defect": "unposted_curtailment",
+                "loan_id": "L000155",
+                "pool_id": "FN379812",
+                "code": "balance_rollforward"
+              },
+              {
+                "defect": "unposted_disbursement",
+                "loan_id": "L000104",
+                "pool_id": "FN535466",
+                "code": "escrow_tie"
+              },
+              {
+                "defect": "orphan_reversal",
+                "loan_id": "L000309",
+                "pool_id": "GN221732",
+                "code": "orphan_reversal"
+              },
+              {
+                "defect": "duplicate_payment",
+                "loan_id": "L000397",
+                "pool_id": "GN903209",
+                "code": "duplicate_txn"
+              },
+              {
+                "defect": "fha_missing_mip",
+                "loan_id": "L000078",
+                "pool_id": "GN528223",
+                "code": "program_mip"
+              },
+              {
+                "defect": "escrow_rounding",
+                "loan_id": "L000106",
+                "pool_id": "GN590353",
+                "code": "escrow_tie"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mix03",
+      "group": "mixed",
+      "title": "loan-level problems over the 2% hold limit",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.014,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "NO-GO",
+            "loans": 200,
+            "upb": 6624038308,
+            "exceptions": [
+              {
+                "code": "due_date",
+                "label": "Next due date does not match payments",
+                "level": "loan",
+                "loan_id": "L000011",
+                "pool_id": "GN108891",
+                "detail": "Next due 2025-12-01 plus 12 installments paid is 2026-12-01; the tape says 2027-01-01.",
+                "evidence": {
+                  "open_next_due": "2025-12-01",
+                  "installments_paid": 12,
+                  "expected_next_due": "2026-12-01",
+                  "tape_next_due": "2027-01-01"
+                },
+                "amount": null,
+                "route": "review"
+              },
+              {
+                "code": "balance_rollforward",
+                "label": "Balance does not roll forward",
+                "level": "loan",
+                "loan_id": "L000030",
+                "pool_id": "GN633160",
+                "detail": "Opening balance $447,801.54 less $7,932.92 principal applied is $439,868.62; the tape says $436,068.62.",
+                "evidence": {
+                  "open_upb": "$447,801.54",
+                  "principal_applied": "$7,932.92",
+                  "expected_upb": "$439,868.62",
+                  "tape_upb": "$436,068.62",
+                  "difference": "-$3,800.00"
+                },
+                "amount": -380000,
+                "route": "review"
+              },
+              {
+                "code": "balance_rollforward",
+                "label": "Balance does not roll forward",
+                "level": "loan",
+                "loan_id": "L000092",
+                "pool_id": "FR308948",
+                "detail": "Opening balance $403,522.00 less $4,206.48 principal applied is $399,315.52; the tape says $391,815.52.",
+                "evidence": {
+                  "open_upb": "$403,522.00",
+                  "principal_applied": "$4,206.48",
+                  "expected_upb": "$399,315.52",
+                  "tape_upb": "$391,815.52",
+                  "difference": "-$7,500.00"
+                },
+                "amount": -750000,
+                "route": "review"
+              },
+              {
+                "code": "due_date",
+                "label": "Next due date does not match payments",
+                "level": "loan",
+                "loan_id": "L000165",
+                "pool_id": "GN108891",
+                "detail": "Next due 2025-12-01 plus 12 installments paid is 2026-12-01; the tape says 2027-01-01.",
+                "evidence": {
+                  "open_next_due": "2025-12-01",
+                  "installments_paid": 12,
+                  "expected_next_due": "2026-12-01",
+                  "tape_next_due": "2027-01-01"
+                },
+                "amount": null,
+                "route": "review"
+              },
+              {
+                "code": "balance_rollforward",
+                "label": "Balance does not roll forward",
+                "level": "loan",
+                "loan_id": "L000185",
+                "pool_id": "GN750148",
+                "detail": "Opening balance $153,896.50 less $2,720.12 principal applied is $151,176.38; the tape says $149,276.38.",
+                "evidence": {
+                  "open_upb": "$153,896.50",
+                  "principal_applied": "$2,720.12",
+                  "expected_upb": "$151,176.38",
+                  "tape_upb": "$149,276.38",
+                  "difference": "-$1,900.00"
+                },
+                "amount": -190000,
+                "route": "review"
+              }
+            ],
+            "blockers": 0,
+            "held_loans": [
+              "L000011",
+              "L000030",
+              "L000092",
+              "L000165",
+              "L000185"
+            ],
+            "auto_cleared": [],
+            "boardable": 195,
+            "truth": [
+              {
+                "defect": "unposted_curtailment",
+                "loan_id": "L000030",
+                "pool_id": "GN633160",
+                "code": "balance_rollforward"
+              },
+              {
+                "defect": "unposted_curtailment",
+                "loan_id": "L000092",
+                "pool_id": "FR308948",
+                "code": "balance_rollforward"
+              },
+              {
+                "defect": "unposted_curtailment",
+                "loan_id": "L000185",
+                "pool_id": "GN750148",
+                "code": "balance_rollforward"
+              },
+              {
+                "defect": "due_date_ahead",
+                "loan_id": "L000165",
+                "pool_id": "GN108891",
+                "code": "due_date"
+              },
+              {
+                "defect": "due_date_ahead",
+                "loan_id": "L000011",
+                "pool_id": "GN108891",
+                "code": "due_date"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ctl5",
+      "group": "control",
+      "title": "clean wave (seed 5)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.02,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "na",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10277251850,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "ctl17",
+      "group": "control",
+      "title": "clean wave (seed 17)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0201,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "na",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10382103455,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "ctl83",
+      "group": "control",
+      "title": "clean wave (seed 83)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0197,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "finds_every_problem": {
+              "result": "na",
+              "reason": ""
+            },
+            "never_auto_clears_a_real_problem": {
+              "result": "pass",
+              "reason": ""
+            },
+            "no_false_flags": {
+              "result": "pass",
+              "reason": ""
+            },
+            "rounding_auto_clears": {
+              "result": "na",
+              "reason": ""
+            },
+            "right_call": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "decision": "GO",
+            "loans": 300,
+            "upb": 10205442839,
+            "exceptions": [],
+            "blockers": 0,
+            "held_loans": [],
+            "auto_cleared": [],
+            "boardable": 300,
+            "truth": []
+          }
+        }
+      ]
+    }
+  ]
+}

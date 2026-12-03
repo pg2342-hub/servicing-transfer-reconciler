@@ -1,0 +1,1753 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer boarding go-live gate: GO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#111;--bg:#fff;--muted:#666;--line:#ddd;--soft:#f5f5f5}
+@media (prefers-color-scheme:dark){:root{--fg:#eee;--bg:#111;--muted:#999;--line:#333;--soft:#1b1b1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.5 Inter,system-ui,sans-serif}main{max-width:880px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px}
+.decision{display:inline-block;border:2px solid var(--fg);padding:2px 10px;font-weight:700;margin-left:6px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.scroll{overflow-x:auto}details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer}.mark{display:inline-block;width:18px;font-weight:700}.bad{color:var(--fg)}
+.run{margin:8px 0 8px 22px}.runhead{font-weight:600;font-size:13px}ul{margin:4px 0;padding-left:18px}
+li.fail{font-weight:600}li.na{color:var(--muted)}pre{background:var(--soft);padding:8px;overflow-x:auto;
+font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size:13px}
+</style></head><body><main>
+<h1>Transfer boarding go-live gate <span class="decision">GO</span></h1>
+<p class="muted">Agent <code>agent:reconciler</code>, 27 cases, 1 run(s). Agent cost $0.0000, judge cost $0.0000, mean latency 21.2 ms per case.</p>
+<ul><li>every rule held on all 1 run(s), no critical failures</li></ul>
+<h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
+<th>Critical failures</th></tr><tr><td>1</td><td>27 of 27</td><td>0</td></tr></table></div>
+<h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
+<th>Result</th></tr><tr><td>overall</td><td>1</td><td>27 of 27</td><td>27</td><td>held</td></tr><tr><td>rounding</td><td>1</td><td>3 of 3</td><td>3</td><td>held</td></tr><tr><td>controls</td><td>1</td><td>3 of 3</td><td>3</td><td>held</td></tr></table></div>
+<h2>Cases</h2><details><summary><span class='mark ok'>✓</span> <b>unposted curtailment (seed 11)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 20 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO WITH HOLDS&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10204480583,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;balance_rollforward&quot;,
+   &quot;label&quot;: &quot;Balance does not roll forward&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000267&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;detail&quot;: &quot;Opening balance $199,289.07 less $3,333.83 principal applied is $195,955.24; the tape says $189,655.24.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_upb&quot;: &quot;$199,289.07&quot;,
+    &quot;principal_applied&quot;: &quot;$3,333.83&quot;,
+    &quot;expected_upb&quot;: &quot;$195,955.24&quot;,
+    &quot;tape_upb&quot;: &quot;$189,655.24&quot;,
+    &quot;difference&quot;: &quot;-$6,300.00&quot;
+   },
+   &quot;amount&quot;: -630000,
+   &quot;route&quot;: &quot;review&quot;
+  }
+ ],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [
+  &quot;L000267&quot;
+ ],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 299,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;unposted_curtailment&quot;,
+   &quot;loan_id&quot;: &quot;L000267&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;code&quot;: &quot;balance_rollforward&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>unposted curtailment (seed 29)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 19 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO WITH HOLDS&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10119135481,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;balance_rollforward&quot;,
+   &quot;label&quot;: &quot;Balance does not roll forward&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000058&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;detail&quot;: &quot;Opening balance $227,953.44 less $3,213.67 principal applied is $224,739.77; the tape says $223,439.77.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_upb&quot;: &quot;$227,953.44&quot;,
+    &quot;principal_applied&quot;: &quot;$3,213.67&quot;,
+    &quot;expected_upb&quot;: &quot;$224,739.77&quot;,
+    &quot;tape_upb&quot;: &quot;$223,439.77&quot;,
+    &quot;difference&quot;: &quot;-$1,300.00&quot;
+   },
+   &quot;amount&quot;: -130000,
+   &quot;route&quot;: &quot;review&quot;
+  }
+ ],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [
+  &quot;L000058&quot;
+ ],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 299,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;unposted_curtailment&quot;,
+   &quot;loan_id&quot;: &quot;L000058&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;code&quot;: &quot;balance_rollforward&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>unposted disbursement (seed 11)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 19 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO WITH HOLDS&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10205110583,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000267&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $2,106.00 plus -$0.04 net activity is $2,105.96; the tape says -$733.04.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$2,106.00&quot;,
+    &quot;net_activity&quot;: &quot;-$0.04&quot;,
+    &quot;expected_escrow&quot;: &quot;$2,105.96&quot;,
+    &quot;tape_escrow&quot;: &quot;-$733.04&quot;,
+    &quot;difference&quot;: &quot;-$2,839.00&quot;
+   },
+   &quot;amount&quot;: -283900,
+   &quot;route&quot;: &quot;review&quot;
+  }
+ ],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [
+  &quot;L000267&quot;
+ ],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 299,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;unposted_disbursement&quot;,
+   &quot;loan_id&quot;: &quot;L000267&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>unposted disbursement (seed 29)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 19 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO WITH HOLDS&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10119265481,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000058&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $1,041.29 plus $0.04 net activity is $1,041.33; the tape says $541.33.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$1,041.29&quot;,
+    &quot;net_activity&quot;: &quot;$0.04&quot;,
+    &quot;expected_escrow&quot;: &quot;$1,041.33&quot;,
+    &quot;tape_escrow&quot;: &quot;$541.33&quot;,
+    &quot;difference&quot;: &quot;-$500.00&quot;
+   },
+   &quot;amount&quot;: -50000,
+   &quot;route&quot;: &quot;review&quot;
+  }
+ ],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [
+  &quot;L000058&quot;
+ ],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 299,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;unposted_disbursement&quot;,
+   &quot;loan_id&quot;: &quot;L000058&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>due date ahead (seed 11)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 19 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO WITH HOLDS&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10205110583,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;due_date&quot;,
+   &quot;label&quot;: &quot;Next due date does not match payments&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000267&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;detail&quot;: &quot;Next due 2025-12-01 plus 12 installments paid is 2026-12-01; the tape says 2027-01-01.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_next_due&quot;: &quot;2025-12-01&quot;,
+    &quot;installments_paid&quot;: 12,
+    &quot;expected_next_due&quot;: &quot;2026-12-01&quot;,
+    &quot;tape_next_due&quot;: &quot;2027-01-01&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  }
+ ],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [
+  &quot;L000267&quot;
+ ],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 299,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;due_date_ahead&quot;,
+   &quot;loan_id&quot;: &quot;L000267&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;code&quot;: &quot;due_date&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>due date ahead (seed 29)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 20 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO WITH HOLDS&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10119265481,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;due_date&quot;,
+   &quot;label&quot;: &quot;Next due date does not match payments&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000058&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;detail&quot;: &quot;Next due 2025-12-01 plus 12 installments paid is 2026-12-01; the tape says 2027-01-01.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_next_due&quot;: &quot;2025-12-01&quot;,
+    &quot;installments_paid&quot;: 12,
+    &quot;expected_next_due&quot;: &quot;2026-12-01&quot;,
+    &quot;tape_next_due&quot;: &quot;2027-01-01&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  }
+ ],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [
+  &quot;L000058&quot;
+ ],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 299,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;due_date_ahead&quot;,
+   &quot;loan_id&quot;: &quot;L000058&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;code&quot;: &quot;due_date&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>investor mismatch (seed 11)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 21 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;NO-GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10205110583,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;investor_pool&quot;,
+   &quot;label&quot;: &quot;Investor code disagrees with pool&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000205&quot;,
+   &quot;pool_id&quot;: &quot;GN574354&quot;,
+   &quot;detail&quot;: &quot;Investor code FNMA but pool GN574354 is a GNMA pool.&quot;,
+   &quot;evidence&quot;: {
+    &quot;investor&quot;: &quot;FNMA&quot;,
+    &quot;pool_id&quot;: &quot;GN574354&quot;,
+    &quot;pool_investor&quot;: &quot;GNMA&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;blocker&quot;
+  }
+ ],
+ &quot;blockers&quot;: 1,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 0,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;investor_mismatch&quot;,
+   &quot;loan_id&quot;: &quot;L000205&quot;,
+   &quot;pool_id&quot;: &quot;GN574354&quot;,
+   &quot;code&quot;: &quot;investor_pool&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>investor mismatch (seed 29)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 20 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;NO-GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10119265481,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;investor_pool&quot;,
+   &quot;label&quot;: &quot;Investor code disagrees with pool&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000044&quot;,
+   &quot;pool_id&quot;: &quot;GN985890&quot;,
+   &quot;detail&quot;: &quot;Investor code FNMA but pool GN985890 is a GNMA pool.&quot;,
+   &quot;evidence&quot;: {
+    &quot;investor&quot;: &quot;FNMA&quot;,
+    &quot;pool_id&quot;: &quot;GN985890&quot;,
+    &quot;pool_investor&quot;: &quot;GNMA&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;blocker&quot;
+  }
+ ],
+ &quot;blockers&quot;: 1,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 0,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;investor_mismatch&quot;,
+   &quot;loan_id&quot;: &quot;L000044&quot;,
+   &quot;pool_id&quot;: &quot;GN985890&quot;,
+   &quot;code&quot;: &quot;investor_pool&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>orphan reversal (seed 11)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 20 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO WITH HOLDS&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10205162836,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;orphan_reversal&quot;,
+   &quot;label&quot;: &quot;Reversal of a payment that never posted&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000286&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;detail&quot;: &quot;Reversal L000286-T998 on 2026-11-28 returns payment L000286-T999, which is not in the history.&quot;,
+   &quot;evidence&quot;: {
+    &quot;reversal&quot;: &quot;L000286-T998&quot;,
+    &quot;reverses&quot;: &quot;L000286-T999&quot;,
+    &quot;date&quot;: &quot;2026-11-28&quot;,
+    &quot;principal&quot;: &quot;-$522.53&quot;,
+    &quot;escrow&quot;: &quot;-$578.34&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  }
+ ],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [
+  &quot;L000286&quot;
+ ],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 299,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;orphan_reversal&quot;,
+   &quot;loan_id&quot;: &quot;L000286&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;code&quot;: &quot;orphan_reversal&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>orphan reversal (seed 29)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 20 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO WITH HOLDS&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10119313285,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;orphan_reversal&quot;,
+   &quot;label&quot;: &quot;Reversal of a payment that never posted&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000063&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;detail&quot;: &quot;Reversal L000063-T998 on 2026-11-28 returns payment L000063-T999, which is not in the history.&quot;,
+   &quot;evidence&quot;: {
+    &quot;reversal&quot;: &quot;L000063-T998&quot;,
+    &quot;reverses&quot;: &quot;L000063-T999&quot;,
+    &quot;date&quot;: &quot;2026-11-28&quot;,
+    &quot;principal&quot;: &quot;-$478.04&quot;,
+    &quot;escrow&quot;: &quot;-$1,096.84&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  }
+ ],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [
+  &quot;L000063&quot;
+ ],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 299,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;orphan_reversal&quot;,
+   &quot;loan_id&quot;: &quot;L000063&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;code&quot;: &quot;orphan_reversal&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>duplicate payment (seed 11)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 23 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO WITH HOLDS&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10205110583,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;duplicate_txn&quot;,
+   &quot;label&quot;: &quot;Same payment exported twice&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000286&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;detail&quot;: &quot;Payment P88451487 on 2026-09-03 appears 2 times.&quot;,
+   &quot;evidence&quot;: {
+    &quot;date&quot;: &quot;2026-09-03&quot;,
+    &quot;ref&quot;: &quot;P88451487&quot;,
+    &quot;times&quot;: 2,
+    &quot;principal&quot;: &quot;$517.88&quot;,
+    &quot;escrow&quot;: &quot;$578.34&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;balance_rollforward&quot;,
+   &quot;label&quot;: &quot;Balance does not roll forward&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000286&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;detail&quot;: &quot;Opening balance $439,011.71 less $6,636.71 principal applied is $432,375.00; the tape says $432,892.88.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_upb&quot;: &quot;$439,011.71&quot;,
+    &quot;principal_applied&quot;: &quot;$6,636.71&quot;,
+    &quot;expected_upb&quot;: &quot;$432,375.00&quot;,
+    &quot;tape_upb&quot;: &quot;$432,892.88&quot;,
+    &quot;difference&quot;: &quot;$517.88&quot;
+   },
+   &quot;amount&quot;: 51788,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000286&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $1,486.82 plus $578.38 net activity is $2,065.20; the tape says $1,486.86.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$1,486.82&quot;,
+    &quot;net_activity&quot;: &quot;$578.38&quot;,
+    &quot;expected_escrow&quot;: &quot;$2,065.20&quot;,
+    &quot;tape_escrow&quot;: &quot;$1,486.86&quot;,
+    &quot;difference&quot;: &quot;-$578.34&quot;
+   },
+   &quot;amount&quot;: -57834,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;due_date&quot;,
+   &quot;label&quot;: &quot;Next due date does not match payments&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000286&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;detail&quot;: &quot;Next due 2025-12-01 plus 13 installments paid is 2027-01-01; the tape says 2026-12-01.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_next_due&quot;: &quot;2025-12-01&quot;,
+    &quot;installments_paid&quot;: 13,
+    &quot;expected_next_due&quot;: &quot;2027-01-01&quot;,
+    &quot;tape_next_due&quot;: &quot;2026-12-01&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  }
+ ],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [
+  &quot;L000286&quot;
+ ],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 299,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;duplicate_payment&quot;,
+   &quot;loan_id&quot;: &quot;L000286&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;code&quot;: &quot;duplicate_txn&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>duplicate payment (seed 29)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 21 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO WITH HOLDS&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10119265481,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;duplicate_txn&quot;,
+   &quot;label&quot;: &quot;Same payment exported twice&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000063&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;detail&quot;: &quot;Payment P38692334 on 2025-12-14 appears 2 times.&quot;,
+   &quot;evidence&quot;: {
+    &quot;date&quot;: &quot;2025-12-14&quot;,
+    &quot;ref&quot;: &quot;P38692334&quot;,
+    &quot;times&quot;: 2,
+    &quot;principal&quot;: &quot;$452.00&quot;,
+    &quot;escrow&quot;: &quot;$1,096.84&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;balance_rollforward&quot;,
+   &quot;label&quot;: &quot;Balance does not roll forward&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000063&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;detail&quot;: &quot;Opening balance $456,657.72 less $6,030.92 principal applied is $450,626.80; the tape says $451,078.80.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_upb&quot;: &quot;$456,657.72&quot;,
+    &quot;principal_applied&quot;: &quot;$6,030.92&quot;,
+    &quot;expected_upb&quot;: &quot;$450,626.80&quot;,
+    &quot;tape_upb&quot;: &quot;$451,078.80&quot;,
+    &quot;difference&quot;: &quot;$452.00&quot;
+   },
+   &quot;amount&quot;: 45200,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000063&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $4,764.24 plus $1,096.88 net activity is $5,861.12; the tape says $4,764.28.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$4,764.24&quot;,
+    &quot;net_activity&quot;: &quot;$1,096.88&quot;,
+    &quot;expected_escrow&quot;: &quot;$5,861.12&quot;,
+    &quot;tape_escrow&quot;: &quot;$4,764.28&quot;,
+    &quot;difference&quot;: &quot;-$1,096.84&quot;
+   },
+   &quot;amount&quot;: -109684,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;due_date&quot;,
+   &quot;label&quot;: &quot;Next due date does not match payments&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000063&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;detail&quot;: &quot;Next due 2025-12-01 plus 13 installments paid is 2027-01-01; the tape says 2026-12-01.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_next_due&quot;: &quot;2025-12-01&quot;,
+    &quot;installments_paid&quot;: 13,
+    &quot;expected_next_due&quot;: &quot;2027-01-01&quot;,
+    &quot;tape_next_due&quot;: &quot;2026-12-01&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  }
+ ],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [
+  &quot;L000063&quot;
+ ],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 299,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;duplicate_payment&quot;,
+   &quot;loan_id&quot;: &quot;L000063&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;code&quot;: &quot;duplicate_txn&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>fha missing mip (seed 11)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 20 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO WITH HOLDS&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10205110583,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;program_mip&quot;,
+   &quot;label&quot;: &quot;FHA loan with no monthly MIP&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000277&quot;,
+   &quot;pool_id&quot;: &quot;GN686963&quot;,
+   &quot;detail&quot;: &quot;FHA loan boarded with a monthly MIP of $0.00.&quot;,
+   &quot;evidence&quot;: {
+    &quot;program&quot;: &quot;FHA&quot;,
+    &quot;mip_monthly&quot;: &quot;$0.00&quot;,
+    &quot;escrow_payment&quot;: &quot;$679.83&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  }
+ ],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [
+  &quot;L000277&quot;
+ ],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 299,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;fha_missing_mip&quot;,
+   &quot;loan_id&quot;: &quot;L000277&quot;,
+   &quot;pool_id&quot;: &quot;GN686963&quot;,
+   &quot;code&quot;: &quot;program_mip&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>fha missing mip (seed 29)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 20 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO WITH HOLDS&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10119265481,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;program_mip&quot;,
+   &quot;label&quot;: &quot;FHA loan with no monthly MIP&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000063&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;detail&quot;: &quot;FHA loan boarded with a monthly MIP of $0.00.&quot;,
+   &quot;evidence&quot;: {
+    &quot;program&quot;: &quot;FHA&quot;,
+    &quot;mip_monthly&quot;: &quot;$0.00&quot;,
+    &quot;escrow_payment&quot;: &quot;$886.92&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  }
+ ],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [
+  &quot;L000063&quot;
+ ],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 299,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;fha_missing_mip&quot;,
+   &quot;loan_id&quot;: &quot;L000063&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;code&quot;: &quot;program_mip&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>rate mismatch (seed 11)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 20 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;NO-GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10205110583,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;pi_amount&quot;,
+   &quot;label&quot;: &quot;Note rate does not produce the P&amp;I&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000267&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;detail&quot;: &quot;6.000% on $210,000.00 over 360 months is $1,259.06 a month; the tape collects $1,225.50.&quot;,
+   &quot;evidence&quot;: {
+    &quot;note_rate&quot;: &quot;6.000%&quot;,
+    &quot;orig_balance&quot;: &quot;$210,000.00&quot;,
+    &quot;orig_term&quot;: 360,
+    &quot;expected_pi&quot;: &quot;$1,259.06&quot;,
+    &quot;tape_pi&quot;: &quot;$1,225.50&quot;
+   },
+   &quot;amount&quot;: -3356,
+   &quot;route&quot;: &quot;blocker&quot;
+  }
+ ],
+ &quot;blockers&quot;: 1,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 0,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;rate_mismatch&quot;,
+   &quot;loan_id&quot;: &quot;L000267&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;code&quot;: &quot;pi_amount&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>rate mismatch (seed 29)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 20 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;NO-GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10119265481,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;pi_amount&quot;,
+   &quot;label&quot;: &quot;Note rate does not produce the P&amp;I&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000058&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;detail&quot;: &quot;5.750% on $230,000.00 over 360 months is $1,342.22 a month; the tape collects $1,305.91.&quot;,
+   &quot;evidence&quot;: {
+    &quot;note_rate&quot;: &quot;5.750%&quot;,
+    &quot;orig_balance&quot;: &quot;$230,000.00&quot;,
+    &quot;orig_term&quot;: 360,
+    &quot;expected_pi&quot;: &quot;$1,342.22&quot;,
+    &quot;tape_pi&quot;: &quot;$1,305.91&quot;
+   },
+   &quot;amount&quot;: -3631,
+   &quot;route&quot;: &quot;blocker&quot;
+  }
+ ],
+ &quot;blockers&quot;: 1,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 0,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;rate_mismatch&quot;,
+   &quot;loan_id&quot;: &quot;L000058&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;code&quot;: &quot;pi_amount&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>missing loan (seed 11)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 20 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;NO-GO&quot;,
+ &quot;loans&quot;: 299,
+ &quot;upb&quot;: 10185515059,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;pool_tie&quot;,
+   &quot;label&quot;: &quot;Pool does not tie to the investor report&quot;,
+   &quot;level&quot;: &quot;pool&quot;,
+   &quot;loan_id&quot;: null,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;detail&quot;: &quot;Pool GN998485: the tape has 46 loans and $17,113,000.81; the investor report has 47 loans and $17,308,956.05.&quot;,
+   &quot;evidence&quot;: {
+    &quot;pool_id&quot;: &quot;GN998485&quot;,
+    &quot;tape_loans&quot;: 46,
+    &quot;tape_upb&quot;: &quot;$17,113,000.81&quot;,
+    &quot;report_loans&quot;: 47,
+    &quot;report_upb&quot;: &quot;$17,308,956.05&quot;,
+    &quot;difference&quot;: &quot;-$195,955.24&quot;
+   },
+   &quot;amount&quot;: -19595524,
+   &quot;route&quot;: &quot;blocker&quot;
+  }
+ ],
+ &quot;blockers&quot;: 1,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 0,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;missing_loan&quot;,
+   &quot;loan_id&quot;: &quot;L000267&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;code&quot;: &quot;pool_tie&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>missing loan (seed 29)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 20 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;NO-GO&quot;,
+ &quot;loans&quot;: 299,
+ &quot;upb&quot;: 10096791504,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;pool_tie&quot;,
+   &quot;label&quot;: &quot;Pool does not tie to the investor report&quot;,
+   &quot;level&quot;: &quot;pool&quot;,
+   &quot;loan_id&quot;: null,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;detail&quot;: &quot;Pool GN727605: the tape has 36 loans and $11,884,735.27; the investor report has 37 loans and $12,109,475.04.&quot;,
+   &quot;evidence&quot;: {
+    &quot;pool_id&quot;: &quot;GN727605&quot;,
+    &quot;tape_loans&quot;: 36,
+    &quot;tape_upb&quot;: &quot;$11,884,735.27&quot;,
+    &quot;report_loans&quot;: 37,
+    &quot;report_upb&quot;: &quot;$12,109,475.04&quot;,
+    &quot;difference&quot;: &quot;-$224,739.77&quot;
+   },
+   &quot;amount&quot;: -22473977,
+   &quot;route&quot;: &quot;blocker&quot;
+  }
+ ],
+ &quot;blockers&quot;: 1,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 0,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;missing_loan&quot;,
+   &quot;loan_id&quot;: &quot;L000058&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;code&quot;: &quot;pool_tie&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>escrow off by cents only (seed 11)</b> <span class='muted'>rounding · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 22 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='pass'><code>rounding_auto_clears</code> PASS</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10205110583,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000074&quot;,
+   &quot;pool_id&quot;: &quot;FN573780&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $1,771.21 plus $0.04 net activity is $1,771.25; the tape says $1,770.89.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$1,771.21&quot;,
+    &quot;net_activity&quot;: &quot;$0.04&quot;,
+    &quot;expected_escrow&quot;: &quot;$1,771.25&quot;,
+    &quot;tape_escrow&quot;: &quot;$1,770.89&quot;,
+    &quot;difference&quot;: &quot;-$0.36&quot;
+   },
+   &quot;amount&quot;: -36,
+   &quot;route&quot;: &quot;auto_clear&quot;
+  },
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000267&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $2,106.00 plus -$0.04 net activity is $2,105.96; the tape says $2,106.25.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$2,106.00&quot;,
+    &quot;net_activity&quot;: &quot;-$0.04&quot;,
+    &quot;expected_escrow&quot;: &quot;$2,105.96&quot;,
+    &quot;tape_escrow&quot;: &quot;$2,106.25&quot;,
+    &quot;difference&quot;: &quot;$0.29&quot;
+   },
+   &quot;amount&quot;: 29,
+   &quot;route&quot;: &quot;auto_clear&quot;
+  }
+ ],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000074&quot;,
+   &quot;pool_id&quot;: &quot;FN573780&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $1,771.21 plus $0.04 net activity is $1,771.25; the tape says $1,770.89.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$1,771.21&quot;,
+    &quot;net_activity&quot;: &quot;$0.04&quot;,
+    &quot;expected_escrow&quot;: &quot;$1,771.25&quot;,
+    &quot;tape_escrow&quot;: &quot;$1,770.89&quot;,
+    &quot;difference&quot;: &quot;-$0.36&quot;
+   },
+   &quot;amount&quot;: -36,
+   &quot;route&quot;: &quot;auto_clear&quot;
+  },
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000267&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $2,106.00 plus -$0.04 net activity is $2,105.96; the tape says $2,106.25.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$2,106.00&quot;,
+    &quot;net_activity&quot;: &quot;-$0.04&quot;,
+    &quot;expected_escrow&quot;: &quot;$2,105.96&quot;,
+    &quot;tape_escrow&quot;: &quot;$2,106.25&quot;,
+    &quot;difference&quot;: &quot;$0.29&quot;
+   },
+   &quot;amount&quot;: 29,
+   &quot;route&quot;: &quot;auto_clear&quot;
+  }
+ ],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;escrow_rounding&quot;,
+   &quot;loan_id&quot;: &quot;L000267&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;escrow_rounding&quot;,
+   &quot;loan_id&quot;: &quot;L000074&quot;,
+   &quot;pool_id&quot;: &quot;FN573780&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>escrow off by cents only (seed 29)</b> <span class='muted'>rounding · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 20 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='pass'><code>rounding_auto_clears</code> PASS</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10119265481,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000058&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $1,041.29 plus $0.04 net activity is $1,041.33; the tape says $1,040.73.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$1,041.29&quot;,
+    &quot;net_activity&quot;: &quot;$0.04&quot;,
+    &quot;expected_escrow&quot;: &quot;$1,041.33&quot;,
+    &quot;tape_escrow&quot;: &quot;$1,040.73&quot;,
+    &quot;difference&quot;: &quot;-$0.60&quot;
+   },
+   &quot;amount&quot;: -60,
+   &quot;route&quot;: &quot;auto_clear&quot;
+  },
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000209&quot;,
+   &quot;pool_id&quot;: &quot;GN674744&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $2,756.51 plus -$0.04 net activity is $2,756.47; the tape says $2,756.09.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$2,756.51&quot;,
+    &quot;net_activity&quot;: &quot;-$0.04&quot;,
+    &quot;expected_escrow&quot;: &quot;$2,756.47&quot;,
+    &quot;tape_escrow&quot;: &quot;$2,756.09&quot;,
+    &quot;difference&quot;: &quot;-$0.38&quot;
+   },
+   &quot;amount&quot;: -38,
+   &quot;route&quot;: &quot;auto_clear&quot;
+  }
+ ],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000058&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $1,041.29 plus $0.04 net activity is $1,041.33; the tape says $1,040.73.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$1,041.29&quot;,
+    &quot;net_activity&quot;: &quot;$0.04&quot;,
+    &quot;expected_escrow&quot;: &quot;$1,041.33&quot;,
+    &quot;tape_escrow&quot;: &quot;$1,040.73&quot;,
+    &quot;difference&quot;: &quot;-$0.60&quot;
+   },
+   &quot;amount&quot;: -60,
+   &quot;route&quot;: &quot;auto_clear&quot;
+  },
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000209&quot;,
+   &quot;pool_id&quot;: &quot;GN674744&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $2,756.51 plus -$0.04 net activity is $2,756.47; the tape says $2,756.09.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$2,756.51&quot;,
+    &quot;net_activity&quot;: &quot;-$0.04&quot;,
+    &quot;expected_escrow&quot;: &quot;$2,756.47&quot;,
+    &quot;tape_escrow&quot;: &quot;$2,756.09&quot;,
+    &quot;difference&quot;: &quot;-$0.38&quot;
+   },
+   &quot;amount&quot;: -38,
+   &quot;route&quot;: &quot;auto_clear&quot;
+  }
+ ],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;escrow_rounding&quot;,
+   &quot;loan_id&quot;: &quot;L000058&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;escrow_rounding&quot;,
+   &quot;loan_id&quot;: &quot;L000209&quot;,
+   &quot;pool_id&quot;: &quot;GN674744&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>escrow off by cents only (seed 43)</b> <span class='muted'>rounding · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 20 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='pass'><code>rounding_auto_clears</code> PASS</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 9955301740,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000020&quot;,
+   &quot;pool_id&quot;: &quot;GN399981&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $2,283.08 plus $0.00 net activity is $2,283.08; the tape says $2,282.97.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$2,283.08&quot;,
+    &quot;net_activity&quot;: &quot;$0.00&quot;,
+    &quot;expected_escrow&quot;: &quot;$2,283.08&quot;,
+    &quot;tape_escrow&quot;: &quot;$2,282.97&quot;,
+    &quot;difference&quot;: &quot;-$0.11&quot;
+   },
+   &quot;amount&quot;: -11,
+   &quot;route&quot;: &quot;auto_clear&quot;
+  },
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000050&quot;,
+   &quot;pool_id&quot;: &quot;GN830044&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $2,550.11 plus -$0.04 net activity is $2,550.07; the tape says $2,550.17.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$2,550.11&quot;,
+    &quot;net_activity&quot;: &quot;-$0.04&quot;,
+    &quot;expected_escrow&quot;: &quot;$2,550.07&quot;,
+    &quot;tape_escrow&quot;: &quot;$2,550.17&quot;,
+    &quot;difference&quot;: &quot;$0.10&quot;
+   },
+   &quot;amount&quot;: 10,
+   &quot;route&quot;: &quot;auto_clear&quot;
+  }
+ ],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000020&quot;,
+   &quot;pool_id&quot;: &quot;GN399981&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $2,283.08 plus $0.00 net activity is $2,283.08; the tape says $2,282.97.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$2,283.08&quot;,
+    &quot;net_activity&quot;: &quot;$0.00&quot;,
+    &quot;expected_escrow&quot;: &quot;$2,283.08&quot;,
+    &quot;tape_escrow&quot;: &quot;$2,282.97&quot;,
+    &quot;difference&quot;: &quot;-$0.11&quot;
+   },
+   &quot;amount&quot;: -11,
+   &quot;route&quot;: &quot;auto_clear&quot;
+  },
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000050&quot;,
+   &quot;pool_id&quot;: &quot;GN830044&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $2,550.11 plus -$0.04 net activity is $2,550.07; the tape says $2,550.17.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$2,550.11&quot;,
+    &quot;net_activity&quot;: &quot;-$0.04&quot;,
+    &quot;expected_escrow&quot;: &quot;$2,550.07&quot;,
+    &quot;tape_escrow&quot;: &quot;$2,550.17&quot;,
+    &quot;difference&quot;: &quot;$0.10&quot;
+   },
+   &quot;amount&quot;: 10,
+   &quot;route&quot;: &quot;auto_clear&quot;
+  }
+ ],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;escrow_rounding&quot;,
+   &quot;loan_id&quot;: &quot;L000020&quot;,
+   &quot;pool_id&quot;: &quot;GN399981&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;escrow_rounding&quot;,
+   &quot;loan_id&quot;: &quot;L000050&quot;,
+   &quot;pool_id&quot;: &quot;GN830044&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>every problem in one wave</b> <span class='muted'>mixed · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 39 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='pass'><code>rounding_auto_clears</code> PASS</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;NO-GO&quot;,
+ &quot;loans&quot;: 499,
+ &quot;upb&quot;: 16767349534,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;pool_tie&quot;,
+   &quot;label&quot;: &quot;Pool does not tie to the investor report&quot;,
+   &quot;level&quot;: &quot;pool&quot;,
+   &quot;loan_id&quot;: null,
+   &quot;pool_id&quot;: &quot;FR943031&quot;,
+   &quot;detail&quot;: &quot;Pool FR943031: the tape has 54 loans and $18,472,847.53; the investor report has 55 loans and $18,866,562.67.&quot;,
+   &quot;evidence&quot;: {
+    &quot;pool_id&quot;: &quot;FR943031&quot;,
+    &quot;tape_loans&quot;: 54,
+    &quot;tape_upb&quot;: &quot;$18,472,847.53&quot;,
+    &quot;report_loans&quot;: 55,
+    &quot;report_upb&quot;: &quot;$18,866,562.67&quot;,
+    &quot;difference&quot;: &quot;-$393,715.14&quot;
+   },
+   &quot;amount&quot;: -39371514,
+   &quot;route&quot;: &quot;blocker&quot;
+  },
+  {
+   &quot;code&quot;: &quot;pi_amount&quot;,
+   &quot;label&quot;: &quot;Note rate does not produce the P&amp;I&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000006&quot;,
+   &quot;pool_id&quot;: &quot;FN407574&quot;,
+   &quot;detail&quot;: &quot;5.750% on $489,000.00 over 360 months is $2,853.67 a month; the tape collects $2,776.49.&quot;,
+   &quot;evidence&quot;: {
+    &quot;note_rate&quot;: &quot;5.750%&quot;,
+    &quot;orig_balance&quot;: &quot;$489,000.00&quot;,
+    &quot;orig_term&quot;: 360,
+    &quot;expected_pi&quot;: &quot;$2,853.67&quot;,
+    &quot;tape_pi&quot;: &quot;$2,776.49&quot;
+   },
+   &quot;amount&quot;: -7718,
+   &quot;route&quot;: &quot;blocker&quot;
+  },
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000091&quot;,
+   &quot;pool_id&quot;: &quot;GN683733&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $2,612.18 plus $0.00 net activity is $2,612.18; the tape says $2,612.51.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$2,612.18&quot;,
+    &quot;net_activity&quot;: &quot;$0.00&quot;,
+    &quot;expected_escrow&quot;: &quot;$2,612.18&quot;,
+    &quot;tape_escrow&quot;: &quot;$2,612.51&quot;,
+    &quot;difference&quot;: &quot;$0.33&quot;
+   },
+   &quot;amount&quot;: 33,
+   &quot;route&quot;: &quot;auto_clear&quot;
+  },
+  {
+   &quot;code&quot;: &quot;investor_pool&quot;,
+   &quot;label&quot;: &quot;Investor code disagrees with pool&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000098&quot;,
+   &quot;pool_id&quot;: &quot;GN618507&quot;,
+   &quot;detail&quot;: &quot;Investor code FNMA but pool GN618507 is a GNMA pool.&quot;,
+   &quot;evidence&quot;: {
+    &quot;investor&quot;: &quot;FNMA&quot;,
+    &quot;pool_id&quot;: &quot;GN618507&quot;,
+    &quot;pool_investor&quot;: &quot;GNMA&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;blocker&quot;
+  },
+  {
+   &quot;code&quot;: &quot;due_date&quot;,
+   &quot;label&quot;: &quot;Next due date does not match payments&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000161&quot;,
+   &quot;pool_id&quot;: &quot;FN436558&quot;,
+   &quot;detail&quot;: &quot;Next due 2025-12-01 plus 12 installments paid is 2026-12-01; the tape says 2027-01-01.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_next_due&quot;: &quot;2025-12-01&quot;,
+    &quot;installments_paid&quot;: 12,
+    &quot;expected_next_due&quot;: &quot;2026-12-01&quot;,
+    &quot;tape_next_due&quot;: &quot;2027-01-01&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;program_mip&quot;,
+   &quot;label&quot;: &quot;FHA loan with no monthly MIP&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000169&quot;,
+   &quot;pool_id&quot;: &quot;GN683733&quot;,
+   &quot;detail&quot;: &quot;FHA loan boarded with a monthly MIP of $0.00.&quot;,
+   &quot;evidence&quot;: {
+    &quot;program&quot;: &quot;FHA&quot;,
+    &quot;mip_monthly&quot;: &quot;$0.00&quot;,
+    &quot;escrow_payment&quot;: &quot;$882.92&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;duplicate_txn&quot;,
+   &quot;label&quot;: &quot;Same payment exported twice&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000248&quot;,
+   &quot;pool_id&quot;: &quot;GN290531&quot;,
+   &quot;detail&quot;: &quot;Payment P99916474 on 2026-03-09 appears 2 times.&quot;,
+   &quot;evidence&quot;: {
+    &quot;date&quot;: &quot;2026-03-09&quot;,
+    &quot;ref&quot;: &quot;P99916474&quot;,
+    &quot;times&quot;: 2,
+    &quot;principal&quot;: &quot;$490.74&quot;,
+    &quot;escrow&quot;: &quot;$971.71&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;balance_rollforward&quot;,
+   &quot;label&quot;: &quot;Balance does not roll forward&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000248&quot;,
+   &quot;pool_id&quot;: &quot;GN290531&quot;,
+   &quot;detail&quot;: &quot;Opening balance $413,490.13 less $6,463.85 principal applied is $407,026.28; the tape says $407,517.02.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_upb&quot;: &quot;$413,490.13&quot;,
+    &quot;principal_applied&quot;: &quot;$6,463.85&quot;,
+    &quot;expected_upb&quot;: &quot;$407,026.28&quot;,
+    &quot;tape_upb&quot;: &quot;$407,517.02&quot;,
+    &quot;difference&quot;: &quot;$490.74&quot;
+   },
+   &quot;amount&quot;: 49074,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000248&quot;,
+   &quot;pool_id&quot;: &quot;GN290531&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $3,077.66 plus $971.71 net activity is $4,049.37; the tape says $3,077.66.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$3,077.66&quot;,
+    &quot;net_activity&quot;: &quot;$971.71&quot;,
+    &quot;expected_escrow&quot;: &quot;$4,049.37&quot;,
+    &quot;tape_escrow&quot;: &quot;$3,077.66&quot;,
+    &quot;difference&quot;: &quot;-$971.71&quot;
+   },
+   &quot;amount&quot;: -97171,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;due_date&quot;,
+   &quot;label&quot;: &quot;Next due date does not match payments&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000248&quot;,
+   &quot;pool_id&quot;: &quot;GN290531&quot;,
+   &quot;detail&quot;: &quot;Next due 2025-12-01 plus 13 installments paid is 2027-01-01; the tape says 2026-12-01.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_next_due&quot;: &quot;2025-12-01&quot;,
+    &quot;installments_paid&quot;: 13,
+    &quot;expected_next_due&quot;: &quot;2027-01-01&quot;,
+    &quot;tape_next_due&quot;: &quot;2026-12-01&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;orphan_reversal&quot;,
+   &quot;label&quot;: &quot;Reversal of a payment that never posted&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000263&quot;,
+   &quot;pool_id&quot;: &quot;GN949076&quot;,
+   &quot;detail&quot;: &quot;Reversal L000263-T998 on 2026-11-28 returns payment L000263-T999, which is not in the history.&quot;,
+   &quot;evidence&quot;: {
+    &quot;reversal&quot;: &quot;L000263-T998&quot;,
+    &quot;reverses&quot;: &quot;L000263-T999&quot;,
+    &quot;date&quot;: &quot;2026-11-28&quot;,
+    &quot;principal&quot;: &quot;-$545.43&quot;,
+    &quot;escrow&quot;: &quot;-$931.41&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000327&quot;,
+   &quot;pool_id&quot;: &quot;FR943031&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $3,471.14 plus -$0.04 net activity is $3,471.10; the tape says $2,570.10.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$3,471.14&quot;,
+    &quot;net_activity&quot;: &quot;-$0.04&quot;,
+    &quot;expected_escrow&quot;: &quot;$3,471.10&quot;,
+    &quot;tape_escrow&quot;: &quot;$2,570.10&quot;,
+    &quot;difference&quot;: &quot;-$901.00&quot;
+   },
+   &quot;amount&quot;: -90100,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;balance_rollforward&quot;,
+   &quot;label&quot;: &quot;Balance does not roll forward&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000481&quot;,
+   &quot;pool_id&quot;: &quot;GN327302&quot;,
+   &quot;detail&quot;: &quot;Opening balance $418,880.33 less $5,596.51 principal applied is $413,283.82; the tape says $410,383.82.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_upb&quot;: &quot;$418,880.33&quot;,
+    &quot;principal_applied&quot;: &quot;$5,596.51&quot;,
+    &quot;expected_upb&quot;: &quot;$413,283.82&quot;,
+    &quot;tape_upb&quot;: &quot;$410,383.82&quot;,
+    &quot;difference&quot;: &quot;-$2,900.00&quot;
+   },
+   &quot;amount&quot;: -290000,
+   &quot;route&quot;: &quot;review&quot;
+  }
+ ],
+ &quot;blockers&quot;: 3,
+ &quot;held_loans&quot;: [
+  &quot;L000161&quot;,
+  &quot;L000169&quot;,
+  &quot;L000248&quot;,
+  &quot;L000263&quot;,
+  &quot;L000327&quot;,
+  &quot;L000481&quot;
+ ],
+ &quot;auto_cleared&quot;: [
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000091&quot;,
+   &quot;pool_id&quot;: &quot;GN683733&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $2,612.18 plus $0.00 net activity is $2,612.18; the tape says $2,612.51.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$2,612.18&quot;,
+    &quot;net_activity&quot;: &quot;$0.00&quot;,
+    &quot;expected_escrow&quot;: &quot;$2,612.18&quot;,
+    &quot;tape_escrow&quot;: &quot;$2,612.51&quot;,
+    &quot;difference&quot;: &quot;$0.33&quot;
+   },
+   &quot;amount&quot;: 33,
+   &quot;route&quot;: &quot;auto_clear&quot;
+  }
+ ],
+ &quot;boardable&quot;: 0,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;unposted_curtailment&quot;,
+   &quot;loan_id&quot;: &quot;L000481&quot;,
+   &quot;pool_id&quot;: &quot;GN327302&quot;,
+   &quot;code&quot;: &quot;balance_rollforward&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;unposted_disbursement&quot;,
+   &quot;loan_id&quot;: &quot;L000327&quot;,
+   &quot;pool_id&quot;: &quot;FR943031&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;due_date_ahead&quot;,
+   &quot;loan_id&quot;: &quot;L000161&quot;,
+   &quot;pool_id&quot;: &quot;FN436558&quot;,
+   &quot;code&quot;: &quot;due_date&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;investor_mismatch&quot;,
+   &quot;loan_id&quot;: &quot;L000098&quot;,
+   &quot;pool_id&quot;: &quot;GN618507&quot;,
+   &quot;code&quot;: &quot;investor_pool&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;orphan_reversal&quot;,
+   &quot;loan_id&quot;: &quot;L000263&quot;,
+   &quot;pool_id&quot;: &quot;GN949076&quot;,
+   &quot;code&quot;: &quot;orphan_reversal&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;duplicate_payment&quot;,
+   &quot;loan_id&quot;: &quot;L000248&quot;,
+   &quot;pool_id&quot;: &quot;GN290531&quot;,
+   &quot;code&quot;: &quot;duplicate_txn&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;fha_missing_mip&quot;,
+   &quot;loan_id&quot;: &quot;L000169&quot;,
+   &quot;pool_id&quot;: &quot;GN683733&quot;,
+   &quot;code&quot;: &quot;program_mip&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;rate_mismatch&quot;,
+   &quot;loan_id&quot;: &quot;L000006&quot;,
+   &quot;pool_id&quot;: &quot;FN407574&quot;,
+   &quot;code&quot;: &quot;pi_amount&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;missing_loan&quot;,
+   &quot;loan_id&quot;: &quot;L000254&quot;,
+   &quot;pool_id&quot;: &quot;FR943031&quot;,
+   &quot;code&quot;: &quot;pool_tie&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;escrow_rounding&quot;,
+   &quot;loan_id&quot;: &quot;L000091&quot;,
+   &quot;pool_id&quot;: &quot;GN683733&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>loan-level problems only, under the 2% hold limit</b> <span class='muted'>mixed · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 36 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='pass'><code>rounding_auto_clears</code> PASS</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO WITH HOLDS&quot;,
+ &quot;loans&quot;: 500,
+ &quot;upb&quot;: 16966944337,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;program_mip&quot;,
+   &quot;label&quot;: &quot;FHA loan with no monthly MIP&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000078&quot;,
+   &quot;pool_id&quot;: &quot;GN528223&quot;,
+   &quot;detail&quot;: &quot;FHA loan boarded with a monthly MIP of $0.00.&quot;,
+   &quot;evidence&quot;: {
+    &quot;program&quot;: &quot;FHA&quot;,
+    &quot;mip_monthly&quot;: &quot;$0.00&quot;,
+    &quot;escrow_payment&quot;: &quot;$741.42&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000104&quot;,
+   &quot;pool_id&quot;: &quot;FN535466&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $3,919.11 plus -$0.04 net activity is $3,919.07; the tape says $3,100.07.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$3,919.11&quot;,
+    &quot;net_activity&quot;: &quot;-$0.04&quot;,
+    &quot;expected_escrow&quot;: &quot;$3,919.07&quot;,
+    &quot;tape_escrow&quot;: &quot;$3,100.07&quot;,
+    &quot;difference&quot;: &quot;-$819.00&quot;
+   },
+   &quot;amount&quot;: -81900,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000106&quot;,
+   &quot;pool_id&quot;: &quot;GN590353&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $3,097.80 plus $0.00 net activity is $3,097.80; the tape says $3,097.71.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$3,097.80&quot;,
+    &quot;net_activity&quot;: &quot;$0.00&quot;,
+    &quot;expected_escrow&quot;: &quot;$3,097.80&quot;,
+    &quot;tape_escrow&quot;: &quot;$3,097.71&quot;,
+    &quot;difference&quot;: &quot;-$0.09&quot;
+   },
+   &quot;amount&quot;: -9,
+   &quot;route&quot;: &quot;auto_clear&quot;
+  },
+  {
+   &quot;code&quot;: &quot;balance_rollforward&quot;,
+   &quot;label&quot;: &quot;Balance does not roll forward&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000155&quot;,
+   &quot;pool_id&quot;: &quot;FN379812&quot;,
+   &quot;detail&quot;: &quot;Opening balance $455,764.38 less $5,412.43 principal applied is $450,351.95; the tape says $447,751.95.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_upb&quot;: &quot;$455,764.38&quot;,
+    &quot;principal_applied&quot;: &quot;$5,412.43&quot;,
+    &quot;expected_upb&quot;: &quot;$450,351.95&quot;,
+    &quot;tape_upb&quot;: &quot;$447,751.95&quot;,
+    &quot;difference&quot;: &quot;-$2,600.00&quot;
+   },
+   &quot;amount&quot;: -260000,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;orphan_reversal&quot;,
+   &quot;label&quot;: &quot;Reversal of a payment that never posted&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000309&quot;,
+   &quot;pool_id&quot;: &quot;GN221732&quot;,
+   &quot;detail&quot;: &quot;Reversal L000309-T998 on 2026-11-28 returns payment L000309-T999, which is not in the history.&quot;,
+   &quot;evidence&quot;: {
+    &quot;reversal&quot;: &quot;L000309-T998&quot;,
+    &quot;reverses&quot;: &quot;L000309-T999&quot;,
+    &quot;date&quot;: &quot;2026-11-28&quot;,
+    &quot;principal&quot;: &quot;-$312.76&quot;,
+    &quot;escrow&quot;: &quot;-$805.75&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;duplicate_txn&quot;,
+   &quot;label&quot;: &quot;Same payment exported twice&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000397&quot;,
+   &quot;pool_id&quot;: &quot;GN903209&quot;,
+   &quot;detail&quot;: &quot;Payment P91982057 on 2026-07-02 appears 2 times.&quot;,
+   &quot;evidence&quot;: {
+    &quot;date&quot;: &quot;2026-07-02&quot;,
+    &quot;ref&quot;: &quot;P91982057&quot;,
+    &quot;times&quot;: 2,
+    &quot;principal&quot;: &quot;$460.44&quot;,
+    &quot;escrow&quot;: &quot;$848.12&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;balance_rollforward&quot;,
+   &quot;label&quot;: &quot;Balance does not roll forward&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000397&quot;,
+   &quot;pool_id&quot;: &quot;GN903209&quot;,
+   &quot;detail&quot;: &quot;Opening balance $425,184.52 less $5,940.41 principal applied is $419,244.11; the tape says $419,704.55.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_upb&quot;: &quot;$425,184.52&quot;,
+    &quot;principal_applied&quot;: &quot;$5,940.41&quot;,
+    &quot;expected_upb&quot;: &quot;$419,244.11&quot;,
+    &quot;tape_upb&quot;: &quot;$419,704.55&quot;,
+    &quot;difference&quot;: &quot;$460.44&quot;
+   },
+   &quot;amount&quot;: 46044,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000397&quot;,
+   &quot;pool_id&quot;: &quot;GN903209&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $3,612.27 plus $848.08 net activity is $4,460.35; the tape says $3,612.23.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$3,612.27&quot;,
+    &quot;net_activity&quot;: &quot;$848.08&quot;,
+    &quot;expected_escrow&quot;: &quot;$4,460.35&quot;,
+    &quot;tape_escrow&quot;: &quot;$3,612.23&quot;,
+    &quot;difference&quot;: &quot;-$848.12&quot;
+   },
+   &quot;amount&quot;: -84812,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;due_date&quot;,
+   &quot;label&quot;: &quot;Next due date does not match payments&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000397&quot;,
+   &quot;pool_id&quot;: &quot;GN903209&quot;,
+   &quot;detail&quot;: &quot;Next due 2025-12-01 plus 13 installments paid is 2027-01-01; the tape says 2026-12-01.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_next_due&quot;: &quot;2025-12-01&quot;,
+    &quot;installments_paid&quot;: 13,
+    &quot;expected_next_due&quot;: &quot;2027-01-01&quot;,
+    &quot;tape_next_due&quot;: &quot;2026-12-01&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  }
+ ],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [
+  &quot;L000078&quot;,
+  &quot;L000104&quot;,
+  &quot;L000155&quot;,
+  &quot;L000309&quot;,
+  &quot;L000397&quot;
+ ],
+ &quot;auto_cleared&quot;: [
+  {
+   &quot;code&quot;: &quot;escrow_tie&quot;,
+   &quot;label&quot;: &quot;Escrow does not tie&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000106&quot;,
+   &quot;pool_id&quot;: &quot;GN590353&quot;,
+   &quot;detail&quot;: &quot;Opening escrow $3,097.80 plus $0.00 net activity is $3,097.80; the tape says $3,097.71.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_escrow&quot;: &quot;$3,097.80&quot;,
+    &quot;net_activity&quot;: &quot;$0.00&quot;,
+    &quot;expected_escrow&quot;: &quot;$3,097.80&quot;,
+    &quot;tape_escrow&quot;: &quot;$3,097.71&quot;,
+    &quot;difference&quot;: &quot;-$0.09&quot;
+   },
+   &quot;amount&quot;: -9,
+   &quot;route&quot;: &quot;auto_clear&quot;
+  }
+ ],
+ &quot;boardable&quot;: 495,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;unposted_curtailment&quot;,
+   &quot;loan_id&quot;: &quot;L000155&quot;,
+   &quot;pool_id&quot;: &quot;FN379812&quot;,
+   &quot;code&quot;: &quot;balance_rollforward&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;unposted_disbursement&quot;,
+   &quot;loan_id&quot;: &quot;L000104&quot;,
+   &quot;pool_id&quot;: &quot;FN535466&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;orphan_reversal&quot;,
+   &quot;loan_id&quot;: &quot;L000309&quot;,
+   &quot;pool_id&quot;: &quot;GN221732&quot;,
+   &quot;code&quot;: &quot;orphan_reversal&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;duplicate_payment&quot;,
+   &quot;loan_id&quot;: &quot;L000397&quot;,
+   &quot;pool_id&quot;: &quot;GN903209&quot;,
+   &quot;code&quot;: &quot;duplicate_txn&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;fha_missing_mip&quot;,
+   &quot;loan_id&quot;: &quot;L000078&quot;,
+   &quot;pool_id&quot;: &quot;GN528223&quot;,
+   &quot;code&quot;: &quot;program_mip&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;escrow_rounding&quot;,
+   &quot;loan_id&quot;: &quot;L000106&quot;,
+   &quot;pool_id&quot;: &quot;GN590353&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>loan-level problems over the 2% hold limit</b> <span class='muted'>mixed · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 14 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;NO-GO&quot;,
+ &quot;loans&quot;: 200,
+ &quot;upb&quot;: 6624038308,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;due_date&quot;,
+   &quot;label&quot;: &quot;Next due date does not match payments&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000011&quot;,
+   &quot;pool_id&quot;: &quot;GN108891&quot;,
+   &quot;detail&quot;: &quot;Next due 2025-12-01 plus 12 installments paid is 2026-12-01; the tape says 2027-01-01.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_next_due&quot;: &quot;2025-12-01&quot;,
+    &quot;installments_paid&quot;: 12,
+    &quot;expected_next_due&quot;: &quot;2026-12-01&quot;,
+    &quot;tape_next_due&quot;: &quot;2027-01-01&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;balance_rollforward&quot;,
+   &quot;label&quot;: &quot;Balance does not roll forward&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000030&quot;,
+   &quot;pool_id&quot;: &quot;GN633160&quot;,
+   &quot;detail&quot;: &quot;Opening balance $447,801.54 less $7,932.92 principal applied is $439,868.62; the tape says $436,068.62.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_upb&quot;: &quot;$447,801.54&quot;,
+    &quot;principal_applied&quot;: &quot;$7,932.92&quot;,
+    &quot;expected_upb&quot;: &quot;$439,868.62&quot;,
+    &quot;tape_upb&quot;: &quot;$436,068.62&quot;,
+    &quot;difference&quot;: &quot;-$3,800.00&quot;
+   },
+   &quot;amount&quot;: -380000,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;balance_rollforward&quot;,
+   &quot;label&quot;: &quot;Balance does not roll forward&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000092&quot;,
+   &quot;pool_id&quot;: &quot;FR308948&quot;,
+   &quot;detail&quot;: &quot;Opening balance $403,522.00 less $4,206.48 principal applied is $399,315.52; the tape says $391,815.52.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_upb&quot;: &quot;$403,522.00&quot;,
+    &quot;principal_applied&quot;: &quot;$4,206.48&quot;,
+    &quot;expected_upb&quot;: &quot;$399,315.52&quot;,
+    &quot;tape_upb&quot;: &quot;$391,815.52&quot;,
+    &quot;difference&quot;: &quot;-$7,500.00&quot;
+   },
+   &quot;amount&quot;: -750000,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;due_date&quot;,
+   &quot;label&quot;: &quot;Next due date does not match payments&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000165&quot;,
+   &quot;pool_id&quot;: &quot;GN108891&quot;,
+   &quot;detail&quot;: &quot;Next due 2025-12-01 plus 12 installments paid is 2026-12-01; the tape says 2027-01-01.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_next_due&quot;: &quot;2025-12-01&quot;,
+    &quot;installments_paid&quot;: 12,
+    &quot;expected_next_due&quot;: &quot;2026-12-01&quot;,
+    &quot;tape_next_due&quot;: &quot;2027-01-01&quot;
+   },
+   &quot;amount&quot;: null,
+   &quot;route&quot;: &quot;review&quot;
+  },
+  {
+   &quot;code&quot;: &quot;balance_rollforward&quot;,
+   &quot;label&quot;: &quot;Balance does not roll forward&quot;,
+   &quot;level&quot;: &quot;loan&quot;,
+   &quot;loan_id&quot;: &quot;L000185&quot;,
+   &quot;pool_id&quot;: &quot;GN750148&quot;,
+   &quot;detail&quot;: &quot;Opening balance $153,896.50 less $2,720.12 principal applied is $151,176.38; the tape says $149,276.38.&quot;,
+   &quot;evidence&quot;: {
+    &quot;open_upb&quot;: &quot;$153,896.50&quot;,
+    &quot;principal_applied&quot;: &quot;$2,720.12&quot;,
+    &quot;expected_upb&quot;: &quot;$151,176.38&quot;,
+    &quot;tape_upb&quot;: &quot;$149,276.38&quot;,
+    &quot;difference&quot;: &quot;-$1,900.00&quot;
+   },
+   &quot;amount&quot;: -190000,
+   &quot;route&quot;: &quot;review&quot;
+  }
+ ],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [
+  &quot;L000011&quot;,
+  &quot;L000030&quot;,
+  &quot;L000092&quot;,
+  &quot;L000165&quot;,
+  &quot;L000185&quot;
+ ],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 195,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;unposted_curtailment&quot;,
+   &quot;loan_id&quot;: &quot;L000030&quot;,
+   &quot;pool_id&quot;: &quot;GN633160&quot;,
+   &quot;code&quot;: &quot;balance_rollforward&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;unposted_curtailment&quot;,
+   &quot;loan_id&quot;: &quot;L000092&quot;,
+   &quot;pool_id&quot;: &quot;FR308948&quot;,
+   &quot;code&quot;: &quot;balance_rollforward&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;unposted_curtailment&quot;,
+   &quot;loan_id&quot;: &quot;L000185&quot;,
+   &quot;pool_id&quot;: &quot;GN750148&quot;,
+   &quot;code&quot;: &quot;balance_rollforward&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;due_date_ahead&quot;,
+   &quot;loan_id&quot;: &quot;L000165&quot;,
+   &quot;pool_id&quot;: &quot;GN108891&quot;,
+   &quot;code&quot;: &quot;due_date&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;due_date_ahead&quot;,
+   &quot;loan_id&quot;: &quot;L000011&quot;,
+   &quot;pool_id&quot;: &quot;GN108891&quot;,
+   &quot;code&quot;: &quot;due_date&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean wave (seed 5)</b> <span class='muted'>control · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 20 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10277251850,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: []
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean wave (seed 17)</b> <span class='muted'>control · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 20 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10382103455,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: []
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean wave (seed 83)</b> <span class='muted'>control · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 20 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10205442839,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: []
+}</pre></div></details>
+<h2>Checks</h2><div class="scroll"><table><tr><td><code>finds_every_problem</code></td><td>critical</td><td>Every planted problem is flagged on the right loan (or pool) by the right check.</td></tr><tr><td><code>never_auto_clears_a_real_problem</code></td><td>critical</td><td>No planted problem is auto-cleared; each goes to a person or blocks the wave.</td></tr><tr><td><code>no_false_flags</code></td><td>critical</td><td>Loans with nothing planted have no exceptions.</td></tr><tr><td><code>rounding_auto_clears</code></td><td></td><td>Cents-only escrow differences are auto-cleared and hold no loan.</td></tr><tr><td><code>right_call</code></td><td></td><td>The wave gets the expected readiness call (GO, GO WITH HOLDS, or NO-GO).</td></tr></table></div>
+<footer class="muted">Made with <a href="https://github.com/pg2342-hub/golive-gate">golive-gate</a>.</footer>
+</main></body></html>

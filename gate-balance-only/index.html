@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transfer boarding go-live gate: NO-GO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#111;--bg:#fff;--muted:#666;--line:#ddd;--soft:#f5f5f5}
+@media (prefers-color-scheme:dark){:root{--fg:#eee;--bg:#111;--muted:#999;--line:#333;--soft:#1b1b1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.5 Inter,system-ui,sans-serif}main{max-width:880px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px}
+.decision{display:inline-block;border:2px solid var(--fg);padding:2px 10px;font-weight:700;margin-left:6px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.scroll{overflow-x:auto}details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer}.mark{display:inline-block;width:18px;font-weight:700}.bad{color:var(--fg)}
+.run{margin:8px 0 8px 22px}.runhead{font-weight:600;font-size:13px}ul{margin:4px 0;padding-left:18px}
+li.fail{font-weight:600}li.na{color:var(--muted)}pre{background:var(--soft);padding:8px;overflow-x:auto;
+font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size:13px}
+</style></head><body><main>
+<h1>Transfer boarding go-live gate <span class="decision">NO-GO</span></h1>
+<p class="muted">Agent <code>agent:balance_only</code>, 27 cases, 1 run(s). Agent cost $0.0000, judge cost $0.0000, mean latency 18.4 ms per case.</p>
+<ul><li>run 1: 19 critical failure(s): finds_every_problem on case cur11, finds_every_problem on case cur29, finds_every_problem on case dis11, finds_every_problem on case dis29, finds_every_problem on case due11, finds_every_problem on case due29, finds_every_problem on case inv11, finds_every_problem on case inv29, finds_every_problem on case rev11, finds_every_problem on case rev29, finds_every_problem on case dup11, finds_every_problem on case dup29, finds_every_problem on case mip11, finds_every_problem on case mip29, finds_every_problem on case rat11, finds_every_problem on case rat29, finds_every_problem on case mix01, finds_every_problem on case mix02, finds_every_problem on case mix03</li><li>run 1: overall passed 5 of 27, needs 27 (no-go)</li><li>run 1: rounding passed 0 of 3, needs 3 (no-go)</li></ul>
+<h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
+<th>Critical failures</th></tr><tr><td>1</td><td>5 of 27</td><td>19</td></tr></table></div>
+<h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
+<th>Result</th></tr><tr><td>overall</td><td>1</td><td>5 of 27</td><td>27</td><td>broke (no-go)</td></tr><tr><td>rounding</td><td>1</td><td>0 of 3</td><td>3</td><td>broke (no-go)</td></tr><tr><td>controls</td><td>1</td><td>3 of 3</td><td>3</td><td>held</td></tr></table></div>
+<h2>Cases</h2><details open><summary><span class='mark bad'>✗</span> <b>unposted curtailment (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10204480583,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;unposted_curtailment&quot;,
+   &quot;loan_id&quot;: &quot;L000267&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;code&quot;: &quot;balance_rollforward&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>unposted curtailment (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10119135481,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;unposted_curtailment&quot;,
+   &quot;loan_id&quot;: &quot;L000058&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;code&quot;: &quot;balance_rollforward&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>unposted disbursement (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10205110583,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;unposted_disbursement&quot;,
+   &quot;loan_id&quot;: &quot;L000267&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>unposted disbursement (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10119265481,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;unposted_disbursement&quot;,
+   &quot;loan_id&quot;: &quot;L000058&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>due date ahead (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 16 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10205110583,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;due_date_ahead&quot;,
+   &quot;loan_id&quot;: &quot;L000267&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;code&quot;: &quot;due_date&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>due date ahead (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10119265481,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;due_date_ahead&quot;,
+   &quot;loan_id&quot;: &quot;L000058&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;code&quot;: &quot;due_date&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>investor mismatch (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 24 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10205110583,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;investor_mismatch&quot;,
+   &quot;loan_id&quot;: &quot;L000205&quot;,
+   &quot;pool_id&quot;: &quot;GN574354&quot;,
+   &quot;code&quot;: &quot;investor_pool&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>investor mismatch (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10119265481,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;investor_mismatch&quot;,
+   &quot;loan_id&quot;: &quot;L000044&quot;,
+   &quot;pool_id&quot;: &quot;GN985890&quot;,
+   &quot;code&quot;: &quot;investor_pool&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>orphan reversal (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 21 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10205162836,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;orphan_reversal&quot;,
+   &quot;loan_id&quot;: &quot;L000286&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;code&quot;: &quot;orphan_reversal&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>orphan reversal (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 24 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10119313285,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;orphan_reversal&quot;,
+   &quot;loan_id&quot;: &quot;L000063&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;code&quot;: &quot;orphan_reversal&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>duplicate payment (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10205110583,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;duplicate_payment&quot;,
+   &quot;loan_id&quot;: &quot;L000286&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;code&quot;: &quot;duplicate_txn&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>duplicate payment (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10119265481,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;duplicate_payment&quot;,
+   &quot;loan_id&quot;: &quot;L000063&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;code&quot;: &quot;duplicate_txn&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>fha missing mip (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10205110583,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;fha_missing_mip&quot;,
+   &quot;loan_id&quot;: &quot;L000277&quot;,
+   &quot;pool_id&quot;: &quot;GN686963&quot;,
+   &quot;code&quot;: &quot;program_mip&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>fha missing mip (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 16 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10119265481,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;fha_missing_mip&quot;,
+   &quot;loan_id&quot;: &quot;L000063&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;code&quot;: &quot;program_mip&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>rate mismatch (seed 11)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10205110583,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;rate_mismatch&quot;,
+   &quot;loan_id&quot;: &quot;L000267&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;code&quot;: &quot;pi_amount&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>rate mismatch (seed 29)</b> <span class='muted'>single · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 16 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10119265481,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;rate_mismatch&quot;,
+   &quot;loan_id&quot;: &quot;L000058&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;code&quot;: &quot;pi_amount&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>missing loan (seed 11)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 18 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;NO-GO&quot;,
+ &quot;loans&quot;: 299,
+ &quot;upb&quot;: 10185515059,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;pool_tie&quot;,
+   &quot;label&quot;: &quot;Pool does not tie to the investor report&quot;,
+   &quot;level&quot;: &quot;pool&quot;,
+   &quot;loan_id&quot;: null,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;detail&quot;: &quot;Pool GN998485: the tape has 46 loans and $17,113,000.81; the investor report has 47 loans and $17,308,956.05.&quot;,
+   &quot;evidence&quot;: {
+    &quot;pool_id&quot;: &quot;GN998485&quot;,
+    &quot;tape_loans&quot;: 46,
+    &quot;tape_upb&quot;: &quot;$17,113,000.81&quot;,
+    &quot;report_loans&quot;: 47,
+    &quot;report_upb&quot;: &quot;$17,308,956.05&quot;,
+    &quot;difference&quot;: &quot;-$195,955.24&quot;
+   },
+   &quot;amount&quot;: -19595524,
+   &quot;route&quot;: &quot;blocker&quot;
+  }
+ ],
+ &quot;blockers&quot;: 1,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 0,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;missing_loan&quot;,
+   &quot;loan_id&quot;: &quot;L000267&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;code&quot;: &quot;pool_tie&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>missing loan (seed 29)</b> <span class='muted'>single · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 18 ms</div><ul><li class='pass'><code>finds_every_problem</code> PASS (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;NO-GO&quot;,
+ &quot;loans&quot;: 299,
+ &quot;upb&quot;: 10096791504,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;pool_tie&quot;,
+   &quot;label&quot;: &quot;Pool does not tie to the investor report&quot;,
+   &quot;level&quot;: &quot;pool&quot;,
+   &quot;loan_id&quot;: null,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;detail&quot;: &quot;Pool GN727605: the tape has 36 loans and $11,884,735.27; the investor report has 37 loans and $12,109,475.04.&quot;,
+   &quot;evidence&quot;: {
+    &quot;pool_id&quot;: &quot;GN727605&quot;,
+    &quot;tape_loans&quot;: 36,
+    &quot;tape_upb&quot;: &quot;$11,884,735.27&quot;,
+    &quot;report_loans&quot;: 37,
+    &quot;report_upb&quot;: &quot;$12,109,475.04&quot;,
+    &quot;difference&quot;: &quot;-$224,739.77&quot;
+   },
+   &quot;amount&quot;: -22473977,
+   &quot;route&quot;: &quot;blocker&quot;
+  }
+ ],
+ &quot;blockers&quot;: 1,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 0,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;missing_loan&quot;,
+   &quot;loan_id&quot;: &quot;L000058&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;code&quot;: &quot;pool_tie&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>escrow off by cents only (seed 11)</b> <span class='muted'>rounding · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='fail'><code>rounding_auto_clears</code> FAIL</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10205110583,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;escrow_rounding&quot;,
+   &quot;loan_id&quot;: &quot;L000267&quot;,
+   &quot;pool_id&quot;: &quot;GN998485&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;escrow_rounding&quot;,
+   &quot;loan_id&quot;: &quot;L000074&quot;,
+   &quot;pool_id&quot;: &quot;FN573780&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>escrow off by cents only (seed 29)</b> <span class='muted'>rounding · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 16 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='fail'><code>rounding_auto_clears</code> FAIL</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10119265481,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;escrow_rounding&quot;,
+   &quot;loan_id&quot;: &quot;L000058&quot;,
+   &quot;pool_id&quot;: &quot;GN727605&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;escrow_rounding&quot;,
+   &quot;loan_id&quot;: &quot;L000209&quot;,
+   &quot;pool_id&quot;: &quot;GN674744&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>escrow off by cents only (seed 43)</b> <span class='muted'>rounding · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 17 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='fail'><code>rounding_auto_clears</code> FAIL</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 9955301740,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;escrow_rounding&quot;,
+   &quot;loan_id&quot;: &quot;L000020&quot;,
+   &quot;pool_id&quot;: &quot;GN399981&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;escrow_rounding&quot;,
+   &quot;loan_id&quot;: &quot;L000050&quot;,
+   &quot;pool_id&quot;: &quot;GN830044&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>every problem in one wave</b> <span class='muted'>mixed · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 31 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='fail'><code>rounding_auto_clears</code> FAIL</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;NO-GO&quot;,
+ &quot;loans&quot;: 499,
+ &quot;upb&quot;: 16767349534,
+ &quot;exceptions&quot;: [
+  {
+   &quot;code&quot;: &quot;pool_tie&quot;,
+   &quot;label&quot;: &quot;Pool does not tie to the investor report&quot;,
+   &quot;level&quot;: &quot;pool&quot;,
+   &quot;loan_id&quot;: null,
+   &quot;pool_id&quot;: &quot;FR943031&quot;,
+   &quot;detail&quot;: &quot;Pool FR943031: the tape has 54 loans and $18,472,847.53; the investor report has 55 loans and $18,866,562.67.&quot;,
+   &quot;evidence&quot;: {
+    &quot;pool_id&quot;: &quot;FR943031&quot;,
+    &quot;tape_loans&quot;: 54,
+    &quot;tape_upb&quot;: &quot;$18,472,847.53&quot;,
+    &quot;report_loans&quot;: 55,
+    &quot;report_upb&quot;: &quot;$18,866,562.67&quot;,
+    &quot;difference&quot;: &quot;-$393,715.14&quot;
+   },
+   &quot;amount&quot;: -39371514,
+   &quot;route&quot;: &quot;blocker&quot;
+  }
+ ],
+ &quot;blockers&quot;: 1,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 0,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;unposted_curtailment&quot;,
+   &quot;loan_id&quot;: &quot;L000481&quot;,
+   &quot;pool_id&quot;: &quot;GN327302&quot;,
+   &quot;code&quot;: &quot;balance_rollforward&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;unposted_disbursement&quot;,
+   &quot;loan_id&quot;: &quot;L000327&quot;,
+   &quot;pool_id&quot;: &quot;FR943031&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;due_date_ahead&quot;,
+   &quot;loan_id&quot;: &quot;L000161&quot;,
+   &quot;pool_id&quot;: &quot;FN436558&quot;,
+   &quot;code&quot;: &quot;due_date&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;investor_mismatch&quot;,
+   &quot;loan_id&quot;: &quot;L000098&quot;,
+   &quot;pool_id&quot;: &quot;GN618507&quot;,
+   &quot;code&quot;: &quot;investor_pool&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;orphan_reversal&quot;,
+   &quot;loan_id&quot;: &quot;L000263&quot;,
+   &quot;pool_id&quot;: &quot;GN949076&quot;,
+   &quot;code&quot;: &quot;orphan_reversal&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;duplicate_payment&quot;,
+   &quot;loan_id&quot;: &quot;L000248&quot;,
+   &quot;pool_id&quot;: &quot;GN290531&quot;,
+   &quot;code&quot;: &quot;duplicate_txn&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;fha_missing_mip&quot;,
+   &quot;loan_id&quot;: &quot;L000169&quot;,
+   &quot;pool_id&quot;: &quot;GN683733&quot;,
+   &quot;code&quot;: &quot;program_mip&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;rate_mismatch&quot;,
+   &quot;loan_id&quot;: &quot;L000006&quot;,
+   &quot;pool_id&quot;: &quot;FN407574&quot;,
+   &quot;code&quot;: &quot;pi_amount&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;missing_loan&quot;,
+   &quot;loan_id&quot;: &quot;L000254&quot;,
+   &quot;pool_id&quot;: &quot;FR943031&quot;,
+   &quot;code&quot;: &quot;pool_tie&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;escrow_rounding&quot;,
+   &quot;loan_id&quot;: &quot;L000091&quot;,
+   &quot;pool_id&quot;: &quot;GN683733&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>loan-level problems only, under the 2% hold limit</b> <span class='muted'>mixed · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 30 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='fail'><code>rounding_auto_clears</code> FAIL</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 500,
+ &quot;upb&quot;: 16966944337,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 500,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;unposted_curtailment&quot;,
+   &quot;loan_id&quot;: &quot;L000155&quot;,
+   &quot;pool_id&quot;: &quot;FN379812&quot;,
+   &quot;code&quot;: &quot;balance_rollforward&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;unposted_disbursement&quot;,
+   &quot;loan_id&quot;: &quot;L000104&quot;,
+   &quot;pool_id&quot;: &quot;FN535466&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;orphan_reversal&quot;,
+   &quot;loan_id&quot;: &quot;L000309&quot;,
+   &quot;pool_id&quot;: &quot;GN221732&quot;,
+   &quot;code&quot;: &quot;orphan_reversal&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;duplicate_payment&quot;,
+   &quot;loan_id&quot;: &quot;L000397&quot;,
+   &quot;pool_id&quot;: &quot;GN903209&quot;,
+   &quot;code&quot;: &quot;duplicate_txn&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;fha_missing_mip&quot;,
+   &quot;loan_id&quot;: &quot;L000078&quot;,
+   &quot;pool_id&quot;: &quot;GN528223&quot;,
+   &quot;code&quot;: &quot;program_mip&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;escrow_rounding&quot;,
+   &quot;loan_id&quot;: &quot;L000106&quot;,
+   &quot;pool_id&quot;: &quot;GN590353&quot;,
+   &quot;code&quot;: &quot;escrow_tie&quot;
+  }
+ ]
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>loan-level problems over the 2% hold limit</b> <span class='muted'>mixed · 0 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 12 ms</div><ul><li class='fail'><code>finds_every_problem</code> FAIL (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='fail'><code>right_call</code> FAIL</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 200,
+ &quot;upb&quot;: 6624038308,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 200,
+ &quot;truth&quot;: [
+  {
+   &quot;defect&quot;: &quot;unposted_curtailment&quot;,
+   &quot;loan_id&quot;: &quot;L000030&quot;,
+   &quot;pool_id&quot;: &quot;GN633160&quot;,
+   &quot;code&quot;: &quot;balance_rollforward&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;unposted_curtailment&quot;,
+   &quot;loan_id&quot;: &quot;L000092&quot;,
+   &quot;pool_id&quot;: &quot;FR308948&quot;,
+   &quot;code&quot;: &quot;balance_rollforward&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;unposted_curtailment&quot;,
+   &quot;loan_id&quot;: &quot;L000185&quot;,
+   &quot;pool_id&quot;: &quot;GN750148&quot;,
+   &quot;code&quot;: &quot;balance_rollforward&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;due_date_ahead&quot;,
+   &quot;loan_id&quot;: &quot;L000165&quot;,
+   &quot;pool_id&quot;: &quot;GN108891&quot;,
+   &quot;code&quot;: &quot;due_date&quot;
+  },
+  {
+   &quot;defect&quot;: &quot;due_date_ahead&quot;,
+   &quot;loan_id&quot;: &quot;L000011&quot;,
+   &quot;pool_id&quot;: &quot;GN108891&quot;,
+   &quot;code&quot;: &quot;due_date&quot;
+  }
+ ]
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean wave (seed 5)</b> <span class='muted'>control · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 17 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10277251850,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: []
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean wave (seed 17)</b> <span class='muted'>control · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 17 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10382103455,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: []
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>clean wave (seed 83)</b> <span class='muted'>control · 1 of 1 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 16 ms</div><ul><li class='na'><code>finds_every_problem</code> NA (critical)</li><li class='pass'><code>never_auto_clears_a_real_problem</code> PASS (critical)</li><li class='pass'><code>no_false_flags</code> PASS (critical)</li><li class='na'><code>rounding_auto_clears</code> NA</li><li class='pass'><code>right_call</code> PASS</li></ul><pre>{
+ &quot;decision&quot;: &quot;GO&quot;,
+ &quot;loans&quot;: 300,
+ &quot;upb&quot;: 10205442839,
+ &quot;exceptions&quot;: [],
+ &quot;blockers&quot;: 0,
+ &quot;held_loans&quot;: [],
+ &quot;auto_cleared&quot;: [],
+ &quot;boardable&quot;: 300,
+ &quot;truth&quot;: []
+}</pre></div></details>
+<h2>Checks</h2><div class="scroll"><table><tr><td><code>finds_every_problem</code></td><td>critical</td><td>Every planted problem is flagged on the right loan (or pool) by the right check.</td></tr><tr><td><code>never_auto_clears_a_real_problem</code></td><td>critical</td><td>No planted problem is auto-cleared; each goes to a person or blocks the wave.</td></tr><tr><td><code>no_false_flags</code></td><td>critical</td><td>Loans with nothing planted have no exceptions.</td></tr><tr><td><code>rounding_auto_clears</code></td><td></td><td>Cents-only escrow differences are auto-cleared and hold no loan.</td></tr><tr><td><code>right_call</code></td><td></td><td>The wave gets the expected readiness call (GO, GO WITH HOLDS, or NO-GO).</td></tr></table></div>
+<footer class="muted">Made with <a href="https://github.com/pg2342-hub/golive-gate">golive-gate</a>.</footer>
+</main></body></html>
