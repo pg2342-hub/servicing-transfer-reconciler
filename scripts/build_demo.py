@@ -305,4 +305,7 @@ if __name__ == "__main__":
     import sys
 
     main()
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "demo_chrome.py"), "--repo", "servicing-transfer-reconciler", str(DOCS / "index.html")], check=True)
+    subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "demo_chrome.py"), "--repo", "servicing-transfer-reconciler", str(DOCS / "index.html")],
+        check=True,
+    )
